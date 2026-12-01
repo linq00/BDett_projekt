@@ -1,60 +1,164 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planner budzetu domowego</title>
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-</head>
-<body>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     
-<div class="container-fluid text-center">
+</head>
 
-<div class="row ">
-    <div class="col-sm-12 text-start p-2">
- head
-    </div>
-</div>
+<body>
+<!-- гланый контейнер -->
+    <div class="container-fluid text-center">
+<!-- нет трогать -->
+
+<!-- надпись планер бюджнтпа -->
+        <div class="row mb-2">
+            <div class="col-sm-12 text-start p-2">
+                <h1 class="mb-1 mx-3">Planer budżetu</h1>
+                <p class="mb-0 mx-3" id="dzisiejszaData"></p>
+            </div>
+     <!-- блок с периодом и датой  -->
+        <div class="row mb-3">
+            <div class="col-sm-12">
+                <div class="bg-white rounded-pill shadow-sm d-flex justify-content-center align-items-center">
+                    <div class="text-center">
+                        <div class="fw-bold" style="font-size: 30px;">Bieżący okres</div>
+                        <div class="mb-2" id="zakresOkresu"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- подсумованеи -->
+        <div class="row mb-3">
+            <div class="col-sm-7 mb-2 mb-sm-0">
+                <div class="bg-white border rounded p-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-start text-start mb-3">
+                        <div>
+                            <h2>SALDO BUDŻETU</h1>
+                            <h2 class="fw-bold mt-1 mb-1" id="saldoKwota">0.00 zł</h2>
+                            <p class="mb-0">Różnica między przychodami a wydatkami</p>
+                        </div>
+                        <button type="button" class="btn btn-accent rounded-pill" id="btnDodajSzybko">+ Dodaj</button>
+                    </div>
+
+                    <div class="row text-center">
+                        <div class="col-sm-4 mb-2 mb-sm-0">
+                            <div class="bg-light border rounded p-2">
+                                <div>PRZYCHODY</div>
+                                <div class="fw-bold text-success" id="sumaPrzychodow">0.00 zł</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 mb-2 mb-sm-0">
+                            <div class="bg-light border rounded p-2">
+                                <div>WYDATKI</div>
+                                <div class="fw-bold text-danger" id="sumaWydatkow">0.00 zł</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="bg-light border rounded p-2">
+                                <div>OPERACJE</div>
+                                <div class="fw-bold" id="liczbaOperacji">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+         
+        </div>
+
+           
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"
+        integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+
+            // массивы дл я дат
+            const dniTygodnia = [
+                "Niedziela",
+                "Poniedziałek",
+                "Wtorek",
+                "Środa",
+                "Czwartek",
+                "Piątek",
+                "Sobota"
+            ];
+
+            const miesiace = [
+                "stycznia",
+                "lutego",
+                "marca",
+                "kwietnia",
+                "maja",
+                "czerwca",
+                "lipca",
+                "sierpnia",
+                "września",
+                "października",
+                "listopada",
+                "grudnia"
+            ];
+
+            // обслуга логики дат
+            const biezacaData = new Date();
+            const nazwaDnia = dniTygodnia[biezacaData.getDay()];
+            const dzienMiesiaca = biezacaData.getDate();
+            const nazwaMiesiaca = miesiace[biezacaData.getMonth()];
+
+            $("#dzisiejszaData").text(nazwaDnia + ", " + dzienMiesiaca + " " + nazwaMiesiaca);
+
+            const rok = biezacaData.getFullYear();
+            const miesiac = biezacaData.getMonth();
+            const ostatniDzien = new Date(rok, miesiac + 1, 0).getDate();
+
+            $("#zakresOkresu").text("1 " + nazwaMiesiaca + " – " + ostatniDzien + " " + nazwaMiesiaca);
+
+           
+
+            // логика подсумования
+
+//пример ддял начала
+            let operacje = [
+                { id: 1, typ: "przychod", opis: "Wynagrodzenie", kategoria: "Wynagrodzenie", kwota: 3000.00 },
+                { id: 2, typ: "wydatek", opis: "Zakupy", kategoria: "Jedzenie", kwota: 450.50 },
+                { id: 3, typ: "wydatek", opis: "Bilet", kategoria: "Transport", kwota: 120.00 }
+            ];
 
 
+            function odswiezPodsumowanie() {
+                let przychody = 0;
+                let wydatki = 0;
 
-<div class="row ">
-  
-    <div class="col-sm-12 border rounded p-2">
+                for (let i = 0; i < operacje.length; i++) {
+                    if (operacje[i].typ === "przychod") {
+                        przychody += operacje[i].kwota;
+                    } else {
+                        wydatki += operacje[i].kwota;
+                    }
+                }
 
-</div>
-</div>
+                const saldo = przychody - wydatki;
 
-<div class="row">
+                $("#sumaPrzychodow").text(przychody.toFixed(2) + " zł");
+                $("#sumaWydatkow").text(wydatki.toFixed(2) + " zł");
+                $("#saldoKwota").text(saldo.toFixed(2) + " zł");
+                $("#liczbaOperacji").text(operacje.length);
 
-    <div class="col-sm-7 border">
-        2 of 2
-    </div>
-    <div class="col-sm-5 border">
-        2 of 2
-    </div>
-</div>
-
-<div class="row">
-  <div class="col-sm-12 border">
-    1 of 3
-  </div>
-
-</div>
-
-<div class="row">
-
-  <div class="col-sm-6 border">
-    2 of 3
-  </div>
-  <div class="col-sm-6 border">
-    3 of 3
-  </div>
-</div>
-
-
-
-</div>
-
+                $("#saldoKwota").removeClass("text-success text-danger");
+                if (saldo > 0) {
+                    $("#saldoKwota").addClass("text-success");
+                } else if (saldo < 0) {
+                    $("#saldoKwota").addClass("text-danger");
+                }
+            }
+            odswiezPodsumowanie();
+        });
+    </script>
 </body>
+
 </html>
