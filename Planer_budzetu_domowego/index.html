@@ -127,6 +127,47 @@
       </div>
 </div>
            
+<div class="row mt-3 mb-3">
+      <div class="col-sm-12">
+        <div class="bg-white border rounded p-3 shadow-sm text-start">
+
+          <!--  Lista operacji -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Lista operacji</h5>
+            <button type="button" style="background-color: rgb(218, 200, 253);" class="btn btn-accent rounded-pill" id="btnSprawdzFiltry">Sprawdź</button>
+          </div>
+<!-- тфблица -->
+              <div class="table-responsive">
+            <table class="table align-middle mb-2">
+              <thead>
+                <tr>
+                  <th>Opis</th>
+                  <th>Kategoria</th>
+                  <th class="text-end">Kwota</th>
+                  <th class="text-end">Akcje</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaOperacji">
+
+                <tr>
+                  <td>Wypłata</td>
+                  <td>Wynagrodzenie</td>
+                  <td class="text-end text-success fw-bold">+ 2490.00 zł</td>
+                  <td class="text-end">
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-edytuj">Edytuj</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm btn-usun">Usuń</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+            <span class="fw-bold">= Suma widocznych operacji</span>
+            <span class="fw-bold" id="sumaWidocznych">2370.00 zł</span>
+          </div>
+
+</div></div></div></div>
 
     <script src="https://code.jquery.com/jquery-4.0.0.js"
         integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
@@ -212,6 +253,147 @@
                 }
             }
             odswiezPodsumowanie();
+
+// логика ОРФМ  
+            // открвть фомк
+            $("#btnDodajSzybko").on("click", function(){
+    $("#edytujId").val("")
+    $("#tytulFormularza").text("Nowa operacja")
+    $("#btnZapiszOperacje").text("Dodaj")
+    $("#bladFormularza").hide().text("")
+    $("#sekcjaFormularza").slideDown()
+    $("#opisOperacji").focus()
+})
+
+// закрывть формы
+$("#btnZamknijFormularz").on("click", function(){
+    $("#sekcjaFormularza").slideUp()
+})
+
+// очистка ф
+$("#btnWyczyscFormularz").on("click", function(){
+    $("#formularzOperacji")[0].reset()
+    $("#edytujId").val("")
+    $("#tytulFormularza").text("Nowa operacja")
+    $("#btnZapiszOperacje").text("Dodaj")
+    $("#bladFormularza").hide().text("")
+})
+ odswiezPodsumowanie();
+
+
+// ф проверяющая два лм места послек запятой у числа
+ function czyPoprawnaKwotaZDwomaMiejscami(tekstKwoty){
+    let oczyszczony = tekstKwoty.trim()
+    oczyszczony = oczyszczony.replace(",", ".")
+
+    if(oczyszczony === ""){
+        return false
+    }
+
+    let czesci = oczyszczony.split(".")
+
+    if(czesci.length>2){
+        return false
+    }
+
+    let czescCalkowita = czesci[0]
+    if(czescCalkowita === ""){
+        return false
+    }
+
+    for(let i=0; i<czescCalkowita.length; i++){
+        let znak = czescCalkowita[i]
+        if(znak<"0"){
+            return false
+        }
+        if(znak>"9"){
+            return false
+        }
+    }
+
+    if(czesci.length === 2){
+        let czescUlamkowa = czesci[1]
+
+        if(czescUlamkowa.length === 0){
+            return false
+        }
+
+        if(czescUlamkowa.length>2){
+            return false
+        }
+
+        for(let j=0; j<czescUlamkowa.length; j++){
+            let cyfra = czescUlamkowa[j]
+            if(cyfra<"0"){
+                return false
+            }
+            if(cyfra>"9"){
+                return false
+            }
+        }
+    }
+
+    let liczba = parseFloat(oczyszczony)
+
+    if(isNaN(liczba)){
+        return false
+    }
+
+    if(liczba<=0){
+        return false
+    }
+
+    return true
+}
+
+let kolejnyId = 0;
+$("#formularzOperacji").on("submit", function (e) {
+        e.preventDefault();
+
+        let typ = $("#typOperacji").val();
+        let opis = $("#opisOperacji").val().trim();
+        let kategoria = $("#kategoriaOperacji").val();
+        let kwotaTekstRaw = $("#kwotaOperacji").val();
+        let kwotaTekst = kwotaTekstRaw.trim().replace(",", ".");
+
+        if (opis === "") {
+            $("#bladFormularza").text("Wpisz opis operacji.").show();
+            return;
+        }
+
+        if (kategoria === "") {
+            $("#bladFormularza").text("Wybierz kategorię.").show();
+            return;
+        }
+
+        let czyKwotaPoprawna = czyPoprawnaKwotaZDwomaMiejscami(kwotaTekst);
+
+        if (czyKwotaPoprawna === false) {
+            $("#bladFormularza").text("Podaj poprawną kwotę większą od 0 (maksymalnie 2 miejsca po przecinku).").show();
+            return;
+        }
+
+        let kwota = parseFloat(kwotaTekst);
+
+        $("#bladFormularza").hide().text("");
+
+        operacje.push({
+            id: kolejnyId++,
+            typ: typ,
+            opis: opis,
+            kategoria: kategoria,
+            kwota: kwota
+        });
+
+        
+        
+
+        $("#formularzOperacji")[0].reset();
+        $("#opisOperacji").focus();
+    });
+
+
+
 
         });
     </script>
