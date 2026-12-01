@@ -13,15 +13,16 @@
 <body>
 <!-- гланый контейнер -->
     <div class="container-fluid text-center">
-<!-- нет трогать -->
+        <!-- нет трогать -->
 
-<!-- надпись планер бюджнтпа -->
+        <!-- надпись планер бюджнтпа -->
         <div class="row mb-2">
             <div class="col-sm-12 text-start p-2">
                 <h1 class="mb-1 mx-3">Planer budżetu</h1>
                 <p class="mb-0 mx-3" id="dzisiejszaData"></p>
             </div>
-     <!-- блок с периодом и датой  -->
+            </div>
+            <!-- блок с периодом и датой  -->
         <div class="row mb-3">
             <div class="col-sm-12">
                 <div class="bg-white rounded-pill shadow-sm d-flex justify-content-center align-items-center">
@@ -32,13 +33,13 @@
                 </div>
             </div>
         </div>
-<!-- подсумованеи -->
+        <!-- подсумованеи -->
         <div class="row mb-3">
             <div class="col-sm-7 mb-2 mb-sm-0">
                 <div class="bg-white border rounded p-3 shadow-sm">
                     <div class="d-flex justify-content-between align-items-start text-start mb-3">
                         <div>
-                            <h2>SALDO BUDŻETU</h1>
+                            <h2>SALDO BUDŻETU</h2>
                             <h2 class="fw-bold mt-1 mb-1" id="saldoKwota">0.00 zł</h2>
                             <p class="mb-0">Różnica między przychodami a wydatkami</p>
                         </div>
@@ -67,10 +68,64 @@
                     </div>
                 </div>
             </div>
-
-         
         </div>
 
+<!-- форма -->
+    <div class="row mb-3" id="sekcjaFormularza" style="display: none;">
+      <div class="col-sm-7">
+        <div class="bg-white border rounded p-3 shadow-sm text-start">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0" id="tytulFormularza">Nowa operacja</h5>
+            <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" id="btnZamknijFormularz">Zamknij</button>
+          </div>
+
+          <form id="formularzOperacji" novalidate>
+            <input type="hidden" id="edytujId" value="">
+
+            <div class="row">
+              <div class="col-sm-6 mb-2">
+                <label for="typOperacji" class="form-label mb-1">Typ operacji</label>
+                <select class="form-select" id="typOperacji">
+                  <option value="wydatek">Wydatek (trata)</option>
+                  <option value="przychod">Przychód (wpływ)</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6 mb-2">
+                <label for="kategoriaOperacji" class="form-label mb-1">Kategoria</label>
+                <select class="form-select" id="kategoriaOperacji">
+                  <option value="">-- Wybierz kategorię --</option>
+                  <option value="Jedzenie">Jedzenie</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Rozrywka">Rozrywka</option>
+                  <option value="Rachunki">Rachunki</option>
+                  <option value="Wynagrodzenie">Wynagrodzenie</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-sm-8 mb-2">
+                <label for="opisOperacji" class="form-label mb-1">Opis</label>
+                <input type="text" class="form-control" id="opisOperacji" placeholder="Np. Zakupy w sklepie">
+              </div>
+
+              <div class="col-sm-4 mb-2">
+                <label for="kwotaOperacji" class="form-label mb-1">Kwota (zł)</label>
+                <input type="number" step="0.01" min="0.01" class="form-control" id="kwotaOperacji" placeholder="0.00">
+              </div>
+            </div>
+
+            <div class="alert alert-danger mt-2 mb-2" id="bladFormularza" style="display: none;"></div>
+
+            <div class="mt-2">
+              <button type="submit" class="btn btn-primary" id="btnZapiszOperacje">Dodaj</button>
+              <button type="button" class="btn btn-light border" id="btnWyczyscFormularz">Wyczyść</button>
+            </div>
+          </form>
+        </div>
+      </div>
+</div>
            
 
     <script src="https://code.jquery.com/jquery-4.0.0.js"
@@ -157,6 +212,7 @@
                 }
             }
             odswiezPodsumowanie();
+
         });
     </script>
 </body>
