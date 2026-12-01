@@ -273,11 +273,57 @@
             // логика подсумования
 
 //пример ддял начала
-            let operacje = [
-                { id: 1, typ: "przychod", opis: "Wynagrodzenie", kategoria: "Wynagrodzenie", kwota: 3000.00 },
-                { id: 2, typ: "wydatek", opis: "Zakupy", kategoria: "Jedzenie", kwota: 450.50 },
-                { id: 3, typ: "wydatek", opis: "Bilet", kategoria: "Transport", kwota: 120.00 }
-            ];
+            // let operacje = [
+            //     { id: 1, typ: "przychod", opis: "Wynagrodzenie", kategoria: "Wynagrodzenie", kwota: 3000.00 },
+            //     { id: 2, typ: "wydatek", opis: "Zakupy", kategoria: "Jedzenie", kwota: 450.50 },
+            //     { id: 3, typ: "wydatek", opis: "Bilet", kategoria: "Transport", kwota: 120.00 }
+            // ];
+
+// gjgsnrf cltkfnm phfybkbot
+// попытака сдкелать -храниулиу
+let KLUCZ_OPERACJI = "planer_budzetu_operacje_v1"
+
+function zapiszOperacjeWStorage(){
+    let tekstJson = JSON.stringify(operacje)
+    localStorage.setItem(KLUCZ_OPERACJI, tekstJson)
+}
+
+function wczytajOperacjeZStorage(){
+    let zapisanyTekst = localStorage.getItem(KLUCZ_OPERACJI)
+
+    if(zapisanyTekst === null){
+        return []
+    }
+
+    try{
+        let dane = JSON.parse(zapisanyTekst)
+        if(Array.isArray(dane)){
+            return dane
+        }else{
+            return []
+        }
+    }catch(blad){
+        return []
+    }
+}
+
+function obliczKolejnyId(listaOperacji){
+    let maksymalneId = 0
+
+    for(let i=0; i<listaOperacji.length; i++){
+        let obecneId = Number(listaOperacji[i].id)
+        if(obecneId>maksymalneId){
+            maksymalneId = obecneId
+        }
+    }
+
+    return maksymalneId + 1
+}
+
+let operacje = wczytajOperacjeZStorage()
+let kolejnyId = obliczKolejnyId(operacje)
+let edytowaneId = null
+// попытака сдкелать -храниулиу
 
 
             function odswiezPodsumowanie() {
@@ -440,14 +486,14 @@ $("#formularzOperacji").on("submit", function (e) {
         });
 
         zapiszOperacjeWStorage();
-        odswiezTabele();
+        
         
 
         $("#formularzOperacji")[0].reset();
         $("#opisOperacji").focus();
     });
 
-
+odswiezPodsumowanie()
 
 
         });
