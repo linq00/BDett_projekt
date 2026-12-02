@@ -5,11 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planner budzetu domowego</title>
-   
-    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-       <link rel="stylesheet" href="main.css">
-    
+    <link rel="stylesheet" href="main.css">
 </head>
 
 <body>
@@ -23,8 +20,8 @@
                 <h1 class="mb-1 mx-3">Planer budżetu</h1>
                 <p class="mb-0 mx-3" id="dzisiejszaData"></p>
             </div>
-            </div>
-            <!-- блок с периодом и датой  -->
+        </div>
+        <!-- блок с периодом и датой  -->
         <div class="row mb-3">
             <div class="col-sm-12">
                 <div class="bg-white rounded-pill shadow-sm d-flex justify-content-center align-items-center">
@@ -38,7 +35,7 @@
         <!-- подсумованеи -->
         <div class="row mb-3">
             <div class="col-sm-7 mb-2 mb-sm-0">
-                <div class="bg-white border rounded p-3 shadow-sm">
+                <div class="bg-white border rounded p-3 shadow-sm karta-plynna">
                     <div class="d-flex justify-content-between align-items-start text-start mb-3">
                         <div>
                             <h2>SALDO BUDŻETU</h2>
@@ -73,157 +70,158 @@
 
 <!-- будущий блок с проуентами категориями -->
             <div class="col-sm-5">
-      <div class="bg-white border rounded p-3 shadow-sm text-start" id="zestawienieKategorii">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h5 class="fw-bold mb-0">Wydatki według kategorii</h5>
-          <button type="button" style="background-color: rgb(218, 200, 253);" class="btn btn-acces rounded-pill" id="btnSprawdzKategorie">Sprawdź</button>
-        </div>
+                <div class="bg-white border rounded p-3 shadow-sm text-start" id="zestawienieKategorii">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">Wydatki według kategorii</h5>
+                        <button type="button" style="background-color: rgb(218, 200, 253);" class="btn btn-acces rounded-pill" id="btnSprawdzKategorie">Sprawdź</button>
+                    </div>
 
-      <!-- которые видны по дкыолту -->
-        <div id="glowneKategorie"></div>
+                    <!-- которые видны по дкыолту -->
+                    <div id="glowneKategorie"></div>
 
-        <!-- после нажатия справдь -->
-        <div id="resztaKategorii" style="display: none;"></div>
-      </div>
-    </div>
-
-
+                    <!-- после нажатия справдь -->
+                    <div id="resztaKategorii" style="display: none;"></div>
+                </div>
+            </div>
         </div>
 
 <!-- форма -->
-    <div class="row mb-3" id="sekcjaFormularza" style="display: none;">
-      <div class="col-sm-7">
-        <div class="bg-white border rounded p-3 shadow-sm text-start">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="fw-bold mb-0" id="tytulFormularza">Nowa operacja</h5>
-            <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" id="btnZamknijFormularz">Zamknij</button>
-          </div>
+        <div class="row mb-3" id="sekcjaFormularza" style="display: none;">
+            <div class="col-sm-7">
+                <div class="bg-white border rounded p-3 shadow-sm text-start">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0" id="tytulFormularza">Nowa operacja</h5>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" id="btnZamknijFormularz">Zamknij</button>
+                    </div>
 
-          <form id="formularzOperacji" novalidate>
-            <input type="hidden" id="edytujId" value="">
+                    <form id="formularzOperacji" novalidate>
+                        <input type="hidden" id="edytujId" value="">
 
-            <div class="row">
-              <div class="col-sm-6 mb-2">
-                <label for="typOperacji" class="form-label mb-1">Typ operacji</label>
-                <select class="form-select" id="typOperacji">
-                  <option value="wydatek">Wydatek (trata)</option>
-                  <option value="przychod">Przychód (wpływ)</option>
-                </select>
-              </div>
+                        <div class="row">
+                            <div class="col-sm-6 mb-2">
+                                <label for="typOperacji" class="form-label mb-1">Typ operacji</label>
+                                <select class="form-select" id="typOperacji">
+                                    <option value="wydatek">Wydatek (trata)</option>
+                                    <option value="przychod">Przychód (wpływ)</option>
+                                </select>
+                            </div>
 
-              <div class="col-sm-6 mb-2">
-                <label for="kategoriaOperacji" class="form-label mb-1">Kategoria</label>
-                <select class="form-select" id="kategoriaOperacji">
-                  <option value="">-- Wybierz kategorię --</option>
-                  <option value="Jedzenie">Jedzenie</option>
-                  <option value="Transport">Transport</option>
-                  <option value="Rozrywka">Rozrywka</option>
-                  <option value="Rachunki">Rachunki</option>
-                  <option value="Wynagrodzenie">Wynagrodzenie</option>
-                </select>
-              </div>
+                            <div class="col-sm-6 mb-2">
+                                <label for="kategoriaOperacji" class="form-label mb-1">Kategoria</label>
+                                <select class="form-select" id="kategoriaOperacji">
+                                    <option value="">-- Wybierz kategorię --</option>
+                                    <option value="Jedzenie">Jedzenie</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Rozrywka">Rozrywka</option>
+                                    <option value="Rachunki">Rachunki</option>
+                                    <option value="Wynagrodzenie">Wynagrodzenie</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-8 mb-2">
+                                <label for="opisOperacji" class="form-label mb-1">Opis</label>
+                                <input type="text" class="form-control" id="opisOperacji" placeholder="Np. Zakupy w sklepie">
+                            </div>
+
+                            <div class="col-sm-4 mb-2">
+                                <label for="kwotaOperacji" class="form-label mb-1">Kwota (zł)</label>
+                                <input type="number" step="0.01" min="0.01" class="form-control" id="kwotaOperacji" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="alert alert-danger mt-2 mb-2" id="bladFormularza" style="display: none;"></div>
+
+                        <div class="mt-2">
+                            <button type="submit" class="btn btn-primary" id="btnZapiszOperacje">Dodaj</button>
+                            <button type="button" class="btn btn-light border" id="btnWyczyscFormularz">Wyczyść</button>
+                        </div>
+                    </form>
+                </div>
             </div>
-
-            <div class="row">
-              <div class="col-sm-8 mb-2">
-                <label for="opisOperacji" class="form-label mb-1">Opis</label>
-                <input type="text" class="form-control" id="opisOperacji" placeholder="Np. Zakupy w sklepie">
-              </div>
-
-              <div class="col-sm-4 mb-2">
-                <label for="kwotaOperacji" class="form-label mb-1">Kwota (zł)</label>
-                <input type="number" step="0.01" min="0.01" class="form-control" id="kwotaOperacji" placeholder="0.00">
-              </div>
-            </div>
-
-            <div class="alert alert-danger mt-2 mb-2" id="bladFormularza" style="display: none;"></div>
-
-            <div class="mt-2">
-              <button type="submit" class="btn btn-primary" id="btnZapiszOperacje">Dodaj</button>
-              <button type="button" class="btn btn-light border" id="btnWyczyscFormularz">Wyczyść</button>
-            </div>
-          </form>
         </div>
-      </div>
-</div>
-           
-<div class="row mt-3 mb-3">
-      <div class="col-sm-12">
-        <div class="bg-white border rounded p-3 shadow-sm text-start">
+<div class="col-sm-5"></div>
 
-          <!--  Lista operacji -->
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="fw-bold mb-0">Lista operacji</h5>
-            <button type="button" style="background-color: rgb(218, 200, 253);" class="btn btn-accent rounded-pill" id="btnSprawdzFiltry">Sprawdź</button>
-          </div>
+
+        <div class="row mt-3 mb-3">
+            <div class="col-sm-12">
+                <div class="bg-white border rounded p-3 shadow-sm text-start">
+
+                    <!--  Lista operacji -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">Lista operacji</h5>
+                        <button type="button" style="background-color: rgb(218, 200, 253);" class="btn btn-accent rounded-pill" id="btnSprawdzFiltry">Sprawdź</button>
+                    </div>
 <!-- фильтры -->
-<div class="row mb-3" id="sekcjaFiltrow" style="display: none;">
-            <div class="col-sm-4 mb-2">
-              <label for="filtrTyp" class="form-label mb-1">Typ operacji</label>
-              <select class="form-select" id="filtrTyp">
-                <option value="wszystkie">Wszystkie</option>
-                <option value="przychod">Przychód (+)</option>
-                <option value="wydatek">Wydatek (-)</option>
-              </select>
-            </div>
+                    <div class="row mb-3" id="sekcjaFiltrow" style="display: none;">
+                        <div class="col-sm-4 mb-2">
+                            <label for="filtrTyp" class="form-label mb-1">Typ operacji</label>
+                            <select class="form-select" id="filtrTyp">
+                                <option value="wszystkie">Wszystkie</option>
+                                <option value="przychod">Przychód (+)</option>
+                                <option value="wydatek">Wydatek (-)</option>
+                            </select>
+                        </div>
 
-            <div class="col-sm-4 mb-2">
-              <label for="filtrKategoria" class="form-label mb-1">Kategoria</label>
-              <select class="form-select" id="filtrKategoria">
-                <option value="wszystkie">Wszystkie kategorie</option>
-                <option value="Jedzenie">Jedzenie</option>
-                <option value="Transport">Transport</option>
-                <option value="Rozrywka">Rozrywka</option>
-                <option value="Rachunki">Rachunki</option>
-                <option value="Wynagrodzenie">Wynagrodzenie</option>
-              </select>
-            </div>
+                        <div class="col-sm-4 mb-2">
+                            <label for="filtrKategoria" class="form-label mb-1">Kategoria</label>
+                            <select class="form-select" id="filtrKategoria">
+                                <option value="wszystkie">Wszystkie kategorie</option>
+                                <option value="Jedzenie">Jedzenie</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Rozrywka">Rozrywka</option>
+                                <option value="Rachunki">Rachunki</option>
+                                <option value="Wynagrodzenie">Wynagrodzenie</option>
+                            </select>
+                        </div>
 
-            <div class="col-sm-4 mb-2">
-              <label for="sortowanieKwota" class="form-label mb-1">Sortuj po kwocie</label>
-              <select class="form-select" id="sortowanieKwota">
-                <option value="brak">Domyślnie</option>
-                <option value="rosnaco">Kwota: rosnąco</option>
-                <option value="malejaco">Kwota: malejąco</option>
-              </select>
-            </div>
-          </div>
+                        <div class="col-sm-4 mb-2">
+                            <label for="sortowanieKwota" class="form-label mb-1">Sortuj po kwocie</label>
+                            <select class="form-select" id="sortowanieKwota">
+                                <option value="brak">Domyślnie</option>
+                                <option value="rosnaco">Kwota: rosnąco</option>
+                                <option value="malejaco">Kwota: malejąco</option>
+                            </select>
+                        </div>
+                    </div>
 <!-- филтрв -->
 <!-- тфблица -->
-              <div class="table-responsive">
-            <table class="table align-middle mb-2">
-              <thead>
-                <tr>
-                  <th>Opis</th>
-                  <th>Kategoria</th>
-                  <th class="text-end">Kwota</th>
-                  <th class="text-end">Akcje</th>
-                </tr>
-              </thead>
-              <tbody id="tabelaOperacji">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-2">
+                            <thead>
+                                <tr>
+                                    <th>Opis</th>
+                                    <th>Kategoria</th>
+                                    <th class="text-end">Kwota</th>
+                                    <th class="text-end">Akcje</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaOperacji">
 
-                <tr>
-                  <td>Wypłata</td>
-                  <td>Wynagrodzenie</td>
-                  <td class="text-end text-success fw-bold">+ 2490.00 zł</td>
-                  <td class="text-end">
-                    <button type="button" class="btn btn-outline-secondary btn-sm btn-edytuj">Edytuj</button>
-                    <button type="button" class="btn btn-outline-danger btn-sm btn-usun">Usuń</button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                                <tr>
+                                    <td>Wypłata</td>
+                                    <td>Wynagrodzenie</td>
+                                    <td class="text-end text-success fw-bold">+ 2490.00 zł</td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm btn-edytuj">Edytuj</button>
+                                        <button type="button" class="btn btn-outline-danger btn-sm btn-usun">Usuń</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-          <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
-            <span class="fw-bold">= Suma widocznych operacji</span>
-            <span class="fw-bold" id="sumaWidocznych">2370.00 zł</span>
-          </div>
+                    <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                        <span class="fw-bold">= Suma widocznych operacji</span>
+                        <span class="fw-bold" id="sumaWidocznych">2370.00 zł</span>
+                    </div>
 
-</div></div></div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
 <!-- все что до не трогать!!!! -->
-
-
 
     <script src="https://code.jquery.com/jquery-4.0.0.js"
         integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
@@ -269,10 +267,6 @@
             const ostatniDzien = new Date(rok, miesiac + 1, 0).getDate();
 
             $("#zakresOkresu").text("1 " + nazwaMiesiaca + " – " + ostatniDzien + " " + nazwaMiesiaca);
-
-           
-
-
 
 // gjgsnrf cltkfnm phfybkbot
 // попытака сдкелать -храниулиу
@@ -320,54 +314,6 @@ let kolejnyId = obliczKolejnyId(operacje)
 let edytowaneId = null
 // попытака сдкелать -храниулиу
 
-
-// обновление подсумлвания
-function odswiezSaldo(){
-    let przychody = 0
-    let wydatki = 0
-
-    for(let i=0; i<operacje.length; i++){
-        if(operacje[i].typ === "przychod"){
-            przychody+=operacje[i].kwota
-        }else{
-            wydatki+=operacje[i].kwota
-        }
-    }
-
-    let saldo = przychody - wydatki
-
-    $("#sumaPrzychodow").text(przychody.toFixed(2) + " zł")
-    $("#sumaWydatkow").text(wydatki.toFixed(2) + " zł")
-    $("#saldoKwota").text(saldo.toFixed(2) + " zł")
-    $("#liczbaOperacji").text(operacje.length)
-
-    $("#saldoKwota").removeClass("text-success text-danger")
-    if(saldo>0){
-        $("#saldoKwota").addClass("text-success")
-    }else if(saldo<0){
-        $("#saldoKwota").addClass("text-danger")
-    }
-}
-
-
-$("#btnSprawdzFiltry").on("click", function(){
-    let $sekcja = $("#sekcjaFiltrow")
-    let $btn = $(this)
-
-    $sekcja.slideToggle(250, function(){
-        if($sekcja.is(":visible")){
-            $btn.text("Zwiń")
-        }else{
-            $btn.text("Sprawdź")
-        }
-    })
-})
-
-// Перерисовка таблицы при изменении фильтров или сортировки
-$("#filtrTyp, #filtrKategoria, #sortowanieKwota").on("change", function(){
-    odswiezTabele()
-})
-
             // логика подсумования
             function odswiezPodsumowanie() {
                 let przychody = 0;
@@ -395,7 +341,16 @@ $("#filtrTyp, #filtrKategoria, #sortowanieKwota").on("change", function(){
                     $("#saldoKwota").addClass("text-danger");
                 }
             }
-            odswiezPodsumowanie();
+
+            $(".karta-plynna").on("mousemove", function(e){
+    let offset = $(this).offset()
+    let x = ((e.pageX - offset.left) / $(this).outerWidth()) * 100
+    let y = ((e.pageY - offset.top) / $(this).outerHeight()) * 100
+
+    this.style.setProperty("--mx", x.toFixed(1) + "%")
+    this.style.setProperty("--my", y.toFixed(1) + "%")
+})
+
 
 // ltkftn cnhjre rfnbujhbq
 // дедалет строку категорий
@@ -440,6 +395,7 @@ function zbudujWierszKategorii(nazwa, kwota, procent, czyOstatni){
 
     return $wiersz
 }
+
 // обновляет категори
 function odswiezKategorie(){
     let $glowne = $("#glowneKategorie")
@@ -522,7 +478,6 @@ function odswiezKategorie(){
     }
 }
 
-
 // чтение фильров
 function pobierzPrzefiltrowaneISortowaneOperacje(){
     let wybranyTyp = $("#filtrTyp").val()
@@ -555,7 +510,6 @@ function pobierzPrzefiltrowaneISortowaneOperacje(){
         }
     }
 
-    // Копируем массив перед сортировкой, чтобы не портить исходный порядок operacje
     let wynik = []
     for(let i=0; i<przefiltrowane.length; i++){
         wynik.push(przefiltrowane[i])
@@ -574,36 +528,114 @@ function pobierzPrzefiltrowaneISortowaneOperacje(){
     return wynik
 }
 
+function odswiezTabele(){
+    let $tbody = $("#tabelaOperacji")
+    $tbody.empty()
 
+    let widoczneOperacje = pobierzPrzefiltrowaneISortowaneOperacje()
+    let sumaWidocznych = 0
 
+    for(let i=0; i<widoczneOperacje.length; i++){
+        let op = widoczneOperacje[i]
 
+        let czyPrzychod = false
+        if(op.typ === "przychod"){
+            czyPrzychod = true
+        }
 
-// логика ОРФМ  
-            // открвть фомк
-    $("#btnDodajSzybko").on("click", function(){
-    $("#edytujId").val("")
-    $("#tytulFormularza").text("Nowa operacja")
-    $("#btnZapiszOperacje").text("Dodaj")
-    $("#bladFormularza").hide().text("")
-    $("#sekcjaFormularza").slideDown()
-    $("#opisOperacji").focus()
-})
+        if(czyPrzychod){
+            sumaWidocznych = sumaWidocznych + op.kwota
+        }else{
+            sumaWidocznych = sumaWidocznych - op.kwota
+        }
 
-// закрывть формы
-$("#btnZamknijFormularz").on("click", function(){
-    $("#sekcjaFormularza").slideUp()
-})
+        let $tr = $("<tr>").attr("data-id", op.id)
 
-// очистка ф
-$("#btnWyczyscFormularz").on("click", function(){
-    $("#formularzOperacji")[0].reset()
-    $("#edytujId").val("")
-    $("#tytulFormularza").text("Nowa operacja")
-    $("#btnZapiszOperacje").text("Dodaj")
-    $("#bladFormularza").hide().text("")
-})
- odswiezPodsumowanie();
+        if(edytowaneId === op.id){
+                let $inputOpis = $("<input>", {
+                type: "text",
+                class: "form-control form-control-sm edycja-opis",
+                value: op.opis
+            })
 
+            let $selectKat = $("<select>", {
+                class: "form-select form-select-sm edycja-kategoria"
+            })
+            let kategorie = ["Jedzenie", "Transport", "Rozrywka", "Rachunki", "Wynagrodzenie"]
+            for(let k=0; k<kategorie.length; k++){
+                let kat = kategorie[k]
+                let $opt = $("<option>", {value: kat, text: kat})
+                if(kat === op.kategoria){
+                    $opt.prop("selected", true)
+                }
+                $selectKat.append($opt)
+            }
+
+            let $inputKwota = $("<input>", {
+                type: "number",
+                step: "0.01",
+                min: "0.01",
+                class: "form-control form-control-sm text-end edycja-kwota",
+                value: op.kwota
+            })
+
+            $tr.append($("<td>").append($inputOpis))
+            $tr.append($("<td>").append($selectKat))
+            $tr.append($("<td>").addClass("text-end").append($inputKwota))
+            $tr.append(
+                $("<td>").addClass("text-end").append(
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-sm btn-potwierdz rounded-pill me-1",
+                        css: {
+                            backgroundColor: "rgb(218, 200, 253)",
+                            color: "#000"
+                        },
+                        text: "Potwierdź"
+                    }),
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-danger btn-sm btn-usun rounded-pill",
+                        text: "Usuń"
+                    })
+                )
+            )
+        }else{
+            let klasaKwoty = "text-danger"
+            let znak = "- "
+            if(czyPrzychod){
+                klasaKwoty = "text-success"
+                znak = "+ "
+            }
+
+            let kwotaFormat = znak + op.kwota.toFixed(2) + " zł"
+
+            $tr.append($("<td>").text(op.opis))
+            $tr.append($("<td>").text(op.kategoria))
+            $tr.append($("<td>").addClass("text-end fw-bold " + klasaKwoty).text(kwotaFormat))
+            $tr.append(
+                $("<td>").addClass("text-end").append(
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-outline-secondary btn-sm btn-edytuj rounded-pill me-1",
+                        text: "Edytuj"
+                    }),
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-danger btn-sm btn-usun rounded-pill",
+                        text: "Usuń"
+                    })
+                )
+            )
+        }
+
+        $tbody.append($tr)
+    }
+
+    $("#sumaWidocznych").text(sumaWidocznych.toFixed(2) + " zł")
+    odswiezPodsumowanie()
+    odswiezKategorie()
+}
 
 // ф проверяющая два лм места послек запятой у числа
  function czyPoprawnaKwotaZDwomaMiejscami(tekstKwoty){
@@ -670,8 +702,47 @@ $("#btnWyczyscFormularz").on("click", function(){
     return true
 }
 
+// логика ОРФМ  
+            // открвть фомк
+    $("#btnDodajSzybko").on("click", function(){
+    $("#edytujId").val("")
+    $("#tytulFormularza").text("Nowa operacja")
+    $("#btnZapiszOperacje").text("Dodaj")
+    $("#bladFormularza").hide().text("")
+    $("#sekcjaFormularza").slideDown()
+    $("#opisOperacji").focus()
+})
 
+// закрывть формы
+$("#btnZamknijFormularz").on("click", function(){
+    $("#sekcjaFormularza").slideUp()
+})
 
+// очистка ф
+$("#btnWyczyscFormularz").on("click", function(){
+    $("#formularzOperacji")[0].reset()
+    $("#edytujId").val("")
+    $("#tytulFormularza").text("Nowa operacja")
+    $("#btnZapiszOperacje").text("Dodaj")
+    $("#bladFormularza").hide().text("")
+})
+
+$("#btnSprawdzFiltry").on("click", function(){
+    let $sekcja = $("#sekcjaFiltrow")
+    let $btn = $(this)
+
+    $sekcja.slideToggle(250, function(){
+        if($sekcja.is(":visible")){
+            $btn.text("Zwiń")
+        }else{
+            $btn.text("Sprawdź")
+        }
+    })
+})
+
+$("#filtrTyp, #filtrKategoria, #sortowanieKwota").on("change", function(){
+    odswiezTabele()
+})
 
 // ркдактирование траты
 $("#tabelaOperacji").on("click", ".btn-edytuj", function(){
@@ -680,7 +751,6 @@ $("#tabelaOperacji").on("click", ".btn-edytuj", function(){
     odswiezTabele()
     $("#tabelaOperacji tr[data-id='" + id + "'] .edycja-opis").focus()
 })
-
 
 $("#tabelaOperacji").on("click", ".btn-potwierdz", function(){
     let $tr = $(this).closest("tr")
@@ -725,7 +795,6 @@ $("#tabelaOperacji").on("click", ".btn-potwierdz", function(){
     odswiezTabele()
 })
 
-
 // удаление  траты
 $("#tabelaOperacji").on("click", ".btn-usun", function(){
     let id = Number($(this).closest("tr").attr("data-id"))
@@ -747,54 +816,51 @@ $("#tabelaOperacji").on("click", ".btn-usun", function(){
     odswiezTabele()
 })
 
-
 // обновляем обработчик отправки фшрмф
 $("#formularzOperacji").on("submit", function (e) {
-        e.preventDefault();
+    e.preventDefault();
 
-        let typ = $("#typOperacji").val();
-        let opis = $("#opisOperacji").val().trim();
-        let kategoria = $("#kategoriaOperacji").val();
-        let kwotaTekstRaw = $("#kwotaOperacji").val();
-        let kwotaTekst = kwotaTekstRaw.trim().replace(",", ".");
+    let typ = $("#typOperacji").val();
+    let opis = $("#opisOperacji").val().trim();
+    let kategoria = $("#kategoriaOperacji").val();
+    let kwotaTekstRaw = $("#kwotaOperacji").val();
+    let kwotaTekst = kwotaTekstRaw.trim().replace(",", ".");
 
-        if (opis === "") {
-            $("#bladFormularza").text("Wpisz opis operacji.").show();
-            return;
-        }
+    if (opis === "") {
+        $("#bladFormularza").text("Wpisz opis operacji.").show();
+        return;
+    }
 
-        if (kategoria === "") {
-            $("#bladFormularza").text("Wybierz kategorię.").show();
-            return;
-        }
+    if (kategoria === "") {
+        $("#bladFormularza").text("Wybierz kategorię.").show();
+        return;
+    }
 
-        let czyKwotaPoprawna = czyPoprawnaKwotaZDwomaMiejscami(kwotaTekst);
+    let czyKwotaPoprawna = czyPoprawnaKwotaZDwomaMiejscami(kwotaTekst);
 
-        if (czyKwotaPoprawna === false) {
-            $("#bladFormularza").text("Podaj poprawną kwotę większą od 0 (maksymalnie 2 miejsca po przecinku).").show();
-            return;
-        }
+    if (czyKwotaPoprawna === false) {
+        $("#bladFormularza").text("Podaj poprawną kwotę większą od 0 (maksymalnie 2 miejsca po przecinku).").show();
+        return;
+    }
 
-        let kwota = parseFloat(kwotaTekst);
+    let kwota = parseFloat(kwotaTekst);
 
-        $("#bladFormularza").hide().text("");
+    $("#bladFormularza").hide().text("");
 
-        operacje.push({
-            id: kolejnyId++,
-            typ: typ,
-            opis: opis,
-            kategoria: kategoria,
-            kwota: kwota
-        });
-
-      zapiszOperacjeWStorage();
-odswiezTabele();
-odswiezPodsumowanie();
-
-        $("#formularzOperacji")[0].reset();
-        $("#opisOperacji").focus();
+    operacje.push({
+        id: kolejnyId++,
+        typ: typ,
+        opis: opis,
+        kategoria: kategoria,
+        kwota: kwota
     });
 
+    zapiszOperacjeWStorage();
+    odswiezTabele();
+
+    $("#formularzOperacji")[0].reset();
+    $("#opisOperacji").focus();
+});
 
     // открытие остальныз категорий при надатии на кнопку
 $("#btnSprawdzKategorie").on("click", function(){
@@ -809,114 +875,6 @@ $("#btnSprawdzKategorie").on("click", function(){
         }
     })
 })
-
-
-
-
-function odswiezTabele(){
-    let $tbody = $("#tabelaOperacji")
-    $tbody.empty()
-
-   let widoczneOperacje = pobierzPrzefiltrowaneISortowaneOperacje()
-    let sumaWidocznych = 0
-
-    for(let i=0; i<widoczneOperacje.length; i++){
-        let op = widoczneOperacje[i]
-
-        let czyPrzychod = false
-        if(op.typ === "przychod"){
-            czyPrzychod = true
-        }
-
-        if(czyPrzychod){
-            sumaWidocznych = sumaWidocznych + op.kwota
-        }else{
-            sumaWidocznych = sumaWidocznych - op.kwota
-        }
-
-        let $tr = $("<tr>").attr("data-id", op.id)
-
-        if(edytowaneId === op.id){
-            let $inputOpis = $("<input>", {
-                type: "text",
-                class: "form-control form-control-sm edycja-opis",
-                value: op.opis
-            })
-
-            let $selectKat = $("<select>", {
-                class: "form-select form-select-sm edycja-kategoria"
-            })
-            let kategorie = ["Jedzenie", "Transport", "Rozrywka", "Rachunki", "Wynagrodzenie"]
-            for(let k=0; k<kategorie.length; k++){
-                let kat = kategorie[k]
-                let $opt = $("<option>", {value: kat, text: kat})
-                if(kat === op.kategoria){
-                    $opt.prop("selected", true)
-                }
-                $selectKat.append($opt)
-            }
-
-            let $inputKwota = $("<input>", {
-                type: "number",
-                step: "0.01",
-                min: "0.01",
-                class: "form-control form-control-sm text-end edycja-kwota",
-                value: op.kwota
-            })
-
-            $tr.append($("<td>").append($inputOpis))
-            $tr.append($("<td>").append($selectKat))
-            $tr.append($("<td>").addClass("text-end").append($inputKwota))
-            $tr.append(
-                $("<td>").addClass("text-end").append(
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-success btn-sm btn-potwierdz me-1",
-                        text: "Potwierdź"
-                    }),
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-outline-danger btn-sm btn-usun",
-                        text: "Usuń"
-                    })
-                )
-            )
-        }else{
-            let klasaKwoty = "text-danger"
-            let znak = "- "
-            if(czyPrzychod){
-                klasaKwoty = "text-success"
-                znak = "+ "
-            }
-
-            let kwotaFormat = znak + op.kwota.toFixed(2) + " zł"
-
-            $tr.append($("<td>").text(op.opis))
-            $tr.append($("<td>").text(op.kategoria))
-            $tr.append($("<td>").addClass("text-end fw-bold " + klasaKwoty).text(kwotaFormat))
-            $tr.append(
-                $("<td>").addClass("text-end").append(
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-outline-secondary btn-sm btn-edytuj rounded-pill me-1",
-                        text: "Edytuj"
-                    }),
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-outline-danger btn-sm btn-usun rounded-pill",
-                        text: "Usuń"
-                    })
-                )
-            )
-        }
-
-        $tbody.append($tr)
-    }
-
-    $("#sumaWidocznych").text(sumaWidocznych.toFixed(2) + " zł")
-    odswiezSaldo()
-    odswiezKategorie()
-}
 
 odswiezTabele();
 odswiezPodsumowanie();

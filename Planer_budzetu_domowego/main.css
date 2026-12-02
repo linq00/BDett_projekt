@@ -2,8 +2,53 @@ body{
     background-color: rgba(218, 200, 253, 0.405);
 }
 
+
+.karta-plynna {
+    position: relative;
+    overflow: hidden;
+    background-color: #faf8ff;
+    --mx: 50%;
+    --my: 30%;
+}
+
+.karta-plynna::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(253, 156, 188, 0.55), transparent 45%),
+        radial-gradient(circle at 20% 25%, rgba(185, 159, 236, 0.545), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(160, 210, 252, 0.511), transparent 55%);
+    filter: blur(28px);
+    transition: background-position 0.35s ease-out;
+}
+
+.karta-plynna > * {
+    position: relative;
+    z-index: 1;
+}
+
+
 #zestawienieKategorii {
     position: relative;
+}
+
+#resztaKategorii {
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    right: -1px;
+    z-index: 25;
+    background-color: #ffffff;
+    border-left: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    border-top: none;
+    border-radius: 0 0 0.375rem 0.375rem;
+    padding: 0 1rem 1rem 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
 }
 
 #zestawienieKategorii .progress-bar {
