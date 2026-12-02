@@ -270,14 +270,7 @@
 
            
 
-            // логика подсумования
 
-//пример ддял начала
-            // let operacje = [
-            //     { id: 1, typ: "przychod", opis: "Wynagrodzenie", kategoria: "Wynagrodzenie", kwota: 3000.00 },
-            //     { id: 2, typ: "wydatek", opis: "Zakupy", kategoria: "Jedzenie", kwota: 450.50 },
-            //     { id: 3, typ: "wydatek", opis: "Bilet", kategoria: "Transport", kwota: 120.00 }
-            // ];
 
 // gjgsnrf cltkfnm phfybkbot
 // попытака сдкелать -храниулиу
@@ -326,6 +319,55 @@ let edytowaneId = null
 // попытака сдкелать -храниулиу
 
 
+// обновление подсумлвания
+function odswiezSaldo(){
+    let przychody = 0
+    let wydatki = 0
+
+    for(let i=0; i<operacje.length; i++){
+        if(operacje[i].typ === "przychod"){
+            przychody+=operacje[i].kwota
+        }else{
+            wydatki+=operacje[i].kwota
+        }
+    }
+
+    let saldo = przychody - wydatki
+
+    $("#sumaPrzychodow").text(przychody.toFixed(2) + " zł")
+    $("#sumaWydatkow").text(wydatki.toFixed(2) + " zł")
+    $("#saldoKwota").text(saldo.toFixed(2) + " zł")
+    $("#liczbaOperacji").text(operacje.length)
+
+    // Цвет сальдо: зелёный при плюсе, красный при минусе, обычный при нуле
+    $("#saldoKwota").removeClass("text-success text-danger")
+    if(saldo>0){
+        $("#saldoKwota").addClass("text-success")
+    }else if(saldo<0){
+        $("#saldoKwota").addClass("text-danger")
+    }
+}
+
+
+$("#btnSprawdzFiltry").on("click", function(){
+    let $sekcja = $("#sekcjaFiltrow")
+    let $btn = $(this)
+
+    $sekcja.slideToggle(250, function(){
+        if($sekcja.is(":visible")){
+            $btn.text("Zwiń")
+        }else{
+            $btn.text("Sprawdź")
+        }
+    })
+})
+
+// Перерисовка таблицы при изменении фильтров или сортировки
+$("#filtrTyp, #filtrKategoria, #sortowanieKwota").on("change", function(){
+    odswiezTabele()
+})
+
+            // логика подсумования
             function odswiezPodsumowanie() {
                 let przychody = 0;
                 let wydatki = 0;
@@ -354,9 +396,190 @@ let edytowaneId = null
             }
             odswiezPodsumowanie();
 
+// ltkftn cnhjre rfnbujhbq
+// дедалет строку категорий
+function zbudujWierszKategorii(nazwa, kwota, procent, czyOstatni){
+    let procentZaokraglony = Math.round(procent)
+
+    let szerokoscPaska = procent
+    if(szerokoscPaska>100){
+        szerokoscPaska = 100
+    }
+    if(szerokoscPaska<0){
+        szerokoscPaska = 0
+    }
+
+    let klasaMarginesu = "mb-3"
+    if(czyOstatni){
+        klasaMarginesu = "mb-0"
+    }
+
+    let $wiersz = $("<div>").addClass(klasaMarginesu)
+
+    let $naglowek = $("<div>").addClass("d-flex justify-content-between small mb-1")
+    $naglowek.append($("<span>").text(nazwa))
+    $naglowek.append(
+        $("<span>").append(
+            $("<strong>").text(kwota.toFixed(2) + " zł"),
+            $("<span>").text(" (" + procentZaokraglony + "%)")
+        )
+    )
+
+    let $pasekTlo = $("<div>")
+        .addClass("progress")
+        .css("height", "10px")
+
+    let $pasekWypelnienie = $("<div>")
+        .addClass("progress-bar ")
+        .attr("role", "progressbar")
+        .css("width", szerokoscPaska.toFixed(1) + "%")
+
+    $pasekTlo.append($pasekWypelnienie)
+    $wiersz.append($naglowek, $pasekTlo)
+
+    return $wiersz
+}
+// обновляет категори
+function odswiezKategorie(){
+    let $glowne = $("#glowneKategorie")
+    let $reszta = $("#resztaKategorii")
+    let $btn = $("#btnSprawdzKategorie")
+
+    $glowne.empty()
+    $reszta.empty()
+
+    let sumyPoKategoriach = {}
+    let sumaWydatkow = 0
+
+    for(let i=0; i<operacje.length; i++){
+        let op = operacje[i]
+        if(op.typ === "wydatek"){
+            if(typeof sumyPoKategoriach[op.kategoria] === "undefined"){
+                sumyPoKategoriach[op.kategoria] = 0
+            }
+            sumyPoKategoriach[op.kategoria] = sumyPoKategoriach[op.kategoria] + op.kwota
+            sumaWydatkow = sumaWydatkow + op.kwota
+        }
+    }
+
+    let listaKategorii = Object.keys(sumyPoKategoriach)
+        .map(function(kat){
+            let procent = 0
+            if(sumaWydatkow>0){
+                procent = (sumyPoKategoriach[kat] / sumaWydatkow) * 100
+            }
+
+            return {
+                nazwa: kat,
+                kwota: sumyPoKategoriach[kat],
+                procent: procent
+            }
+        })
+        .sort(function(a, b){
+            return b.kwota - a.kwota
+        })
+
+    if(listaKategorii.length === 0){
+        $glowne.append($("<p>").addClass("mb-0 small").text("Brak wydatków w tym okresie."))
+        $btn.hide()
+        return
+    }
+
+    let limitGlownych = 2
+    for(let i=0; i<listaKategorii.length && i<limitGlownych; i++){
+        let item = listaKategorii[i]
+        let czyOstatniWGlownych = false
+        if(i === limitGlownych - 1){
+            czyOstatniWGlownych = true
+        }
+        if(i === listaKategorii.length - 1){
+            czyOstatniWGlownych = true
+        }
+
+        $glowne.append(
+            zbudujWierszKategorii(item.nazwa, item.kwota, item.procent, czyOstatniWGlownych)
+        )
+    }
+
+    if(listaKategorii.length>limitGlownych){
+        $btn.show()
+        for(let i=limitGlownych; i<listaKategorii.length; i++){
+            let item = listaKategorii[i]
+            let czyOstatniWReszcie = false
+            if(i === listaKategorii.length - 1){
+                czyOstatniWReszcie = true
+            }
+
+            $reszta.append(
+                zbudujWierszKategorii(item.nazwa, item.kwota, item.procent, czyOstatniWReszcie)
+            )
+        }
+    }else{
+        $btn.hide()
+        $reszta.hide()
+        $btn.text("Sprawdź")
+    }
+}
+
+
+
+function pobierzPrzefiltrowaneISortowaneOperacje(){
+    let wybranyTyp = $("#filtrTyp").val()
+    let wybranaKategoria = $("#filtrKategoria").val()
+    let kierunekSortowania = $("#sortowanieKwota").val()
+
+    let przefiltrowane = []
+
+    for(let i=0; i<operacje.length; i++){
+        let op = operacje[i]
+
+        let pasujeTyp = false
+        if(wybranyTyp === "wszystkie"){
+            pasujeTyp = true
+        }else if(op.typ === wybranyTyp){
+            pasujeTyp = true
+        }
+
+        let pasujeKategoria = false
+        if(wybranaKategoria === "wszystkie"){
+            pasujeKategoria = true
+        }else if(op.kategoria === wybranaKategoria){
+            pasujeKategoria = true
+        }
+
+        if(pasujeTyp){
+            if(pasujeKategoria){
+                przefiltrowane.push(op)
+            }
+        }
+    }
+
+    // Копируем массив перед сортировкой, чтобы не портить исходный порядок operacje
+    let wynik = []
+    for(let i=0; i<przefiltrowane.length; i++){
+        wynik.push(przefiltrowane[i])
+    }
+
+    if(kierunekSortowania === "rosnaco"){
+        wynik.sort(function(a, b){
+            return a.kwota - b.kwota
+        })
+    }else if(kierunekSortowania === "malejaco"){
+        wynik.sort(function(a, b){
+            return b.kwota - a.kwota
+        })
+    }
+
+    return wynik
+}
+
+
+
+
+
 // логика ОРФМ  
             // открвть фомк
-            $("#btnDodajSzybko").on("click", function(){
+    $("#btnDodajSzybko").on("click", function(){
     $("#edytujId").val("")
     $("#tytulFormularza").text("Nowa operacja")
     $("#btnZapiszOperacje").text("Dodaj")
@@ -447,6 +670,7 @@ $("#btnWyczyscFormularz").on("click", function(){
 }
 
 
+// обновляем обработчик отправки фшрмф
 $("#formularzOperacji").on("submit", function (e) {
         e.preventDefault();
 
@@ -485,17 +709,139 @@ $("#formularzOperacji").on("submit", function (e) {
             kwota: kwota
         });
 
-        zapiszOperacjeWStorage();
-        
-        
+      zapiszOperacjeWStorage();
+odswiezTabele();
+odswiezPodsumowanie();
 
         $("#formularzOperacji")[0].reset();
         $("#opisOperacji").focus();
     });
 
-odswiezPodsumowanie()
+
+    // открытие остальныз категорий при надатии на кнопку
+$("#btnSprawdzKategorie").on("click", function(){
+    let $reszta = $("#resztaKategorii")
+    let $btn = $(this)
+
+    $reszta.slideToggle(250, function(){
+        if($reszta.is(":visible")){
+            $btn.text("Zwiń")
+        }else{
+            $btn.text("Sprawdź")
+        }
+    })
+})
 
 
+
+
+function odswiezTabele(){
+    let $tbody = $("#tabelaOperacji")
+    $tbody.empty()
+
+   let widoczneOperacje = pobierzPrzefiltrowaneISortowaneOperacje()
+    let sumaWidocznych = 0
+
+    for(let i=0; i<widoczneOperacje.length; i++){
+        let op = widoczneOperacje[i]
+
+        let czyPrzychod = false
+        if(op.typ === "przychod"){
+            czyPrzychod = true
+        }
+
+        if(czyPrzychod){
+            sumaWidocznych = sumaWidocznych + op.kwota
+        }else{
+            sumaWidocznych = sumaWidocznych - op.kwota
+        }
+
+        let $tr = $("<tr>").attr("data-id", op.id)
+
+        if(edytowaneId === op.id){
+            let $inputOpis = $("<input>", {
+                type: "text",
+                class: "form-control form-control-sm edycja-opis",
+                value: op.opis
+            })
+
+            let $selectKat = $("<select>", {
+                class: "form-select form-select-sm edycja-kategoria"
+            })
+            let kategorie = ["Jedzenie", "Transport", "Rozrywka", "Rachunki", "Wynagrodzenie"]
+            for(let k=0; k<kategorie.length; k++){
+                let kat = kategorie[k]
+                let $opt = $("<option>", {value: kat, text: kat})
+                if(kat === op.kategoria){
+                    $opt.prop("selected", true)
+                }
+                $selectKat.append($opt)
+            }
+
+            let $inputKwota = $("<input>", {
+                type: "number",
+                step: "0.01",
+                min: "0.01",
+                class: "form-control form-control-sm text-end edycja-kwota",
+                value: op.kwota
+            })
+
+            $tr.append($("<td>").append($inputOpis))
+            $tr.append($("<td>").append($selectKat))
+            $tr.append($("<td>").addClass("text-end").append($inputKwota))
+            $tr.append(
+                $("<td>").addClass("text-end").append(
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-success btn-sm btn-potwierdz me-1",
+                        text: "Potwierdź"
+                    }),
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-outline-danger btn-sm btn-usun",
+                        text: "Usuń"
+                    })
+                )
+            )
+        }else{
+            let klasaKwoty = "text-danger"
+            let znak = "- "
+            if(czyPrzychod){
+                klasaKwoty = "text-success"
+                znak = "+ "
+            }
+
+            let kwotaFormat = znak + op.kwota.toFixed(2) + " zł"
+
+            $tr.append($("<td>").text(op.opis))
+            $tr.append($("<td>").text(op.kategoria))
+            $tr.append($("<td>").addClass("text-end fw-bold " + klasaKwoty).text(kwotaFormat))
+            $tr.append(
+                $("<td>").addClass("text-end").append(
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-outline-secondary btn-sm btn-edytuj rounded-pill me-1",
+                        text: "Edytuj"
+                    }),
+                    $("<button>", {
+                        type: "button",
+                        class: "btn btn-outline-danger btn-sm btn-usun rounded-pill",
+                        text: "Usuń"
+                    })
+                )
+            )
+        }
+
+        $tbody.append($tr)
+    }
+
+    $("#sumaWidocznych").text(sumaWidocznych.toFixed(2) + " zł")
+    odswiezSaldo()
+    odswiezKategorie()
+}
+
+odswiezTabele();
+odswiezPodsumowanie();
         });
     </script>
 </body>
