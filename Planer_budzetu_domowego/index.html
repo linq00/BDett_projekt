@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planner budzetu domowego</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="main.css">
 </head>
 
 <body>
-<!-- гланый контейнер -->
+    <!-- гланый контейнер -->
     <div class="container-fluid text-center">
         <!-- нет трогать -->
 
@@ -68,12 +69,13 @@
                 </div>
             </div>
 
-<!-- будущий блок с проуентами категориями -->
+            <!-- будущий блок с проуентами категориями -->
             <div class="col-sm-5">
                 <div class="bg-white border rounded p-3 shadow-sm text-start" id="zestawienieKategorii">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="fw-bold mb-0">Wydatki według kategorii</h5>
-                        <button type="button" style="background-color: rgb(218, 200, 253);" class="btn btn-acces rounded-pill" id="btnSprawdzKategorie">Sprawdź</button>
+                        <button type="button" style="background-color: rgb(218, 200, 253);"
+                            class="btn btn-acces rounded-pill" id="btnSprawdzKategorie">Sprawdź</button>
                     </div>
 
                     <!-- которые видны по дкыолту -->
@@ -85,13 +87,14 @@
             </div>
         </div>
 
-<!-- форма -->
+        <!-- форма -->
         <div class="row mb-3" id="sekcjaFormularza" style="display: none;">
             <div class="col-sm-7">
                 <div class="bg-white border rounded p-3 shadow-sm text-start">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="fw-bold mb-0" id="tytulFormularza">Nowa operacja</h5>
-                        <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" id="btnZamknijFormularz">Zamknij</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm"
+                            id="btnZamknijFormularz">Zamknij</button>
                     </div>
 
                     <form id="formularzOperacji" novalidate>
@@ -122,12 +125,14 @@
                         <div class="row">
                             <div class="col-sm-8 mb-2">
                                 <label for="opisOperacji" class="form-label mb-1">Opis</label>
-                                <input type="text" class="form-control" id="opisOperacji" placeholder="Np. Zakupy w sklepie">
+                                <input type="text" class="form-control" id="opisOperacji"
+                                    placeholder="Np. Zakupy w sklepie">
                             </div>
 
                             <div class="col-sm-4 mb-2">
                                 <label for="kwotaOperacji" class="form-label mb-1">Kwota (zł)</label>
-                                <input type="number" step="0.01" min="0.01" class="form-control" id="kwotaOperacji" placeholder="0.00">
+                                <input type="number" step="0.01" min="0.01" class="form-control" id="kwotaOperacji"
+                                    placeholder="0.00">
                             </div>
                         </div>
 
@@ -141,7 +146,7 @@
                 </div>
             </div>
         </div>
-<div class="col-sm-5"></div>
+        <div class="col-sm-5"></div>
 
 
         <div class="row mt-3 mb-3">
@@ -151,9 +156,10 @@
                     <!--  Lista operacji -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="fw-bold mb-0">Lista operacji</h5>
-                        <button type="button" style="background-color: rgb(218, 200, 253);" class="btn btn-accent rounded-pill" id="btnSprawdzFiltry">Sprawdź</button>
+                        <button type="button" style="background-color: rgb(218, 200, 253);"
+                            class="btn btn-accent rounded-pill" id="btnSprawdzFiltry">Sprawdź</button>
                     </div>
-<!-- фильтры -->
+                    <!-- фильтры -->
                     <div class="row mb-3" id="sekcjaFiltrow" style="display: none;">
                         <div class="col-sm-4 mb-2">
                             <label for="filtrTyp" class="form-label mb-1">Typ operacji</label>
@@ -185,8 +191,8 @@
                             </select>
                         </div>
                     </div>
-<!-- филтрв -->
-<!-- тфблица -->
+                    <!-- филтрв -->
+                    <!-- тфблица -->
                     <div class="table-responsive">
                         <table class="table align-middle mb-2">
                             <thead>
@@ -204,8 +210,10 @@
                                     <td>Wynagrodzenie</td>
                                     <td class="text-end text-success fw-bold">+ 2490.00 zł</td>
                                     <td class="text-end">
-                                        <button type="button" class="btn btn-outline-secondary btn-sm btn-edytuj">Edytuj</button>
-                                        <button type="button" class="btn btn-outline-danger btn-sm btn-usun">Usuń</button>
+                                        <button type="button"
+                                            class="btn btn-outline-secondary btn-sm btn-edytuj">Edytuj</button>
+                                        <button type="button"
+                                            class="btn btn-outline-danger btn-sm btn-usun">Usuń</button>
                                     </td>
                                 </tr>
                             </tbody>
@@ -221,7 +229,7 @@
             </div>
         </div>
     </div>
-<!-- все что до не трогать!!!! -->
+    <!-- все что до не трогать!!!! -->
 
     <script src="https://code.jquery.com/jquery-4.0.0.js"
         integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
@@ -268,51 +276,51 @@
 
             $("#zakresOkresu").text("1 " + nazwaMiesiaca + " – " + ostatniDzien + " " + nazwaMiesiaca);
 
-// gjgsnrf cltkfnm phfybkbot
-// попытака сдкелать -храниулиу
-let KLUCZ_OPERACJI = "planer_budzetu_operacje_v1"
+            // gjgsnrf cltkfnm phfybkbot
+            // попытака сдкелать -храниулиу
+            let KLUCZ_OPERACJI = "planer_budzetu_operacje_v1"
 
-function zapiszOperacjeWStorage(){
-    let tekstJson = JSON.stringify(operacje)
-    localStorage.setItem(KLUCZ_OPERACJI, tekstJson)
-}
+            function zapiszOperacjeWStorage() {
+                let tekstJson = JSON.stringify(operacje)
+                localStorage.setItem(KLUCZ_OPERACJI, tekstJson)
+            }
 
-function wczytajOperacjeZStorage(){
-    let zapisanyTekst = localStorage.getItem(KLUCZ_OPERACJI)
+            function wczytajOperacjeZStorage() {
+                let zapisanyTekst = localStorage.getItem(KLUCZ_OPERACJI)
 
-    if(zapisanyTekst === null){
-        return []
-    }
+                if (zapisanyTekst === null) {
+                    return []
+                }
 
-    try{
-        let dane = JSON.parse(zapisanyTekst)
-        if(Array.isArray(dane)){
-            return dane
-        }else{
-            return []
-        }
-    }catch(blad){
-        return []
-    }
-}
+                try {
+                    let dane = JSON.parse(zapisanyTekst)
+                    if (Array.isArray(dane)) {
+                        return dane
+                    } else {
+                        return []
+                    }
+                } catch (blad) {
+                    return []
+                }
+            }
 
-function obliczKolejnyId(listaOperacji){
-    let maksymalneId = 0
+            function obliczKolejnyId(listaOperacji) {
+                let maksymalneId = 0
 
-    for(let i=0; i<listaOperacji.length; i++){
-        let obecneId = Number(listaOperacji[i].id)
-        if(obecneId>maksymalneId){
-            maksymalneId = obecneId
-        }
-    }
+                for (let i = 0; i < listaOperacji.length; i++) {
+                    let obecneId = Number(listaOperacji[i].id)
+                    if (obecneId > maksymalneId) {
+                        maksymalneId = obecneId
+                    }
+                }
 
-    return maksymalneId + 1
-}
+                return maksymalneId + 1
+            }
 
-let operacje = wczytajOperacjeZStorage()
-let kolejnyId = obliczKolejnyId(operacje)
-let edytowaneId = null
-// попытака сдкелать -храниулиу
+            let operacje = wczytajOperacjeZStorage()
+            let kolejnyId = obliczKolejnyId(operacje)
+            let edytowaneId = null
+            // попытака сдкелать -храниулиу
 
             // логика подсумования
             function odswiezPodsumowanie() {
@@ -342,542 +350,542 @@ let edytowaneId = null
                 }
             }
 
-            $(".karta-plynna").on("mousemove", function(e){
-    let offset = $(this).offset()
-    let x = ((e.pageX - offset.left) / $(this).outerWidth()) * 100
-    let y = ((e.pageY - offset.top) / $(this).outerHeight()) * 100
+            $(".karta-plynna").on("mousemove", function (e) {
+                let offset = $(this).offset()
+                let x = ((e.pageX - offset.left) / $(this).outerWidth()) * 100
+                let y = ((e.pageY - offset.top) / $(this).outerHeight()) * 100
 
-    this.style.setProperty("--mx", x.toFixed(1) + "%")
-    this.style.setProperty("--my", y.toFixed(1) + "%")
-})
-
-
-// ltkftn cnhjre rfnbujhbq
-// дедалет строку категорий
-function zbudujWierszKategorii(nazwa, kwota, procent, czyOstatni){
-    let procentZaokraglony = Math.round(procent)
-
-    let szerokoscPaska = procent
-    if(szerokoscPaska>100){
-        szerokoscPaska = 100
-    }
-    if(szerokoscPaska<0){
-        szerokoscPaska = 0
-    }
-
-    let klasaMarginesu = "mb-3"
-    if(czyOstatni){
-        klasaMarginesu = "mb-0"
-    }
-
-    let $wiersz = $("<div>").addClass(klasaMarginesu)
-
-    let $naglowek = $("<div>").addClass("d-flex justify-content-between small mb-1")
-    $naglowek.append($("<span>").text(nazwa))
-    $naglowek.append(
-        $("<span>").append(
-            $("<strong>").text(kwota.toFixed(2) + " zł"),
-            $("<span>").text(" (" + procentZaokraglony + "%)")
-        )
-    )
-
-    let $pasekTlo = $("<div>")
-        .addClass("progress")
-        .css("height", "10px")
-
-    let $pasekWypelnienie = $("<div>")
-        .addClass("progress-bar ")
-        .attr("role", "progressbar")
-        .css("width", szerokoscPaska.toFixed(1) + "%")
-
-    $pasekTlo.append($pasekWypelnienie)
-    $wiersz.append($naglowek, $pasekTlo)
-
-    return $wiersz
-}
-
-// обновляет категори
-function odswiezKategorie(){
-    let $glowne = $("#glowneKategorie")
-    let $reszta = $("#resztaKategorii")
-    let $btn = $("#btnSprawdzKategorie")
-
-    $glowne.empty()
-    $reszta.empty()
-
-    let sumyPoKategoriach = {}
-    let sumaWydatkow = 0
-
-    for(let i=0; i<operacje.length; i++){
-        let op = operacje[i]
-        if(op.typ === "wydatek"){
-            if(typeof sumyPoKategoriach[op.kategoria] === "undefined"){
-                sumyPoKategoriach[op.kategoria] = 0
-            }
-            sumyPoKategoriach[op.kategoria] = sumyPoKategoriach[op.kategoria] + op.kwota
-            sumaWydatkow = sumaWydatkow + op.kwota
-        }
-    }
-
-    let listaKategorii = Object.keys(sumyPoKategoriach)
-        .map(function(kat){
-            let procent = 0
-            if(sumaWydatkow>0){
-                procent = (sumyPoKategoriach[kat] / sumaWydatkow) * 100
-            }
-
-            return {
-                nazwa: kat,
-                kwota: sumyPoKategoriach[kat],
-                procent: procent
-            }
-        })
-        .sort(function(a, b){
-            return b.kwota - a.kwota
-        })
-
-    if(listaKategorii.length === 0){
-        $glowne.append($("<p>").addClass("mb-0 small").text("Brak wydatków w tym okresie."))
-        $btn.hide()
-        return
-    }
-
-    let limitGlownych = 2
-    for(let i=0; i<listaKategorii.length && i<limitGlownych; i++){
-        let item = listaKategorii[i]
-        let czyOstatniWGlownych = false
-        if(i === limitGlownych - 1){
-            czyOstatniWGlownych = true
-        }
-        if(i === listaKategorii.length - 1){
-            czyOstatniWGlownych = true
-        }
-
-        $glowne.append(
-            zbudujWierszKategorii(item.nazwa, item.kwota, item.procent, czyOstatniWGlownych)
-        )
-    }
-
-    if(listaKategorii.length>limitGlownych){
-        $btn.show()
-        for(let i=limitGlownych; i<listaKategorii.length; i++){
-            let item = listaKategorii[i]
-            let czyOstatniWReszcie = false
-            if(i === listaKategorii.length - 1){
-                czyOstatniWReszcie = true
-            }
-
-            $reszta.append(
-                zbudujWierszKategorii(item.nazwa, item.kwota, item.procent, czyOstatniWReszcie)
-            )
-        }
-    }else{
-        $btn.hide()
-        $reszta.hide()
-        $btn.text("Sprawdź")
-    }
-}
-
-// чтение фильров
-function pobierzPrzefiltrowaneISortowaneOperacje(){
-    let wybranyTyp = $("#filtrTyp").val()
-    let wybranaKategoria = $("#filtrKategoria").val()
-    let kierunekSortowania = $("#sortowanieKwota").val()
-
-    let przefiltrowane = []
-
-    for(let i=0; i<operacje.length; i++){
-        let op = operacje[i]
-
-        let pasujeTyp = false
-        if(wybranyTyp === "wszystkie"){
-            pasujeTyp = true
-        }else if(op.typ === wybranyTyp){
-            pasujeTyp = true
-        }
-
-        let pasujeKategoria = false
-        if(wybranaKategoria === "wszystkie"){
-            pasujeKategoria = true
-        }else if(op.kategoria === wybranaKategoria){
-            pasujeKategoria = true
-        }
-
-        if(pasujeTyp){
-            if(pasujeKategoria){
-                przefiltrowane.push(op)
-            }
-        }
-    }
-
-    let wynik = []
-    for(let i=0; i<przefiltrowane.length; i++){
-        wynik.push(przefiltrowane[i])
-    }
-
-    if(kierunekSortowania === "rosnaco"){
-        wynik.sort(function(a, b){
-            return a.kwota - b.kwota
-        })
-    }else if(kierunekSortowania === "malejaco"){
-        wynik.sort(function(a, b){
-            return b.kwota - a.kwota
-        })
-    }
-
-    return wynik
-}
-
-function odswiezTabele(){
-    let $tbody = $("#tabelaOperacji")
-    $tbody.empty()
-
-    let widoczneOperacje = pobierzPrzefiltrowaneISortowaneOperacje()
-    let sumaWidocznych = 0
-
-    for(let i=0; i<widoczneOperacje.length; i++){
-        let op = widoczneOperacje[i]
-
-        let czyPrzychod = false
-        if(op.typ === "przychod"){
-            czyPrzychod = true
-        }
-
-        if(czyPrzychod){
-            sumaWidocznych = sumaWidocznych + op.kwota
-        }else{
-            sumaWidocznych = sumaWidocznych - op.kwota
-        }
-
-        let $tr = $("<tr>").attr("data-id", op.id)
-
-        if(edytowaneId === op.id){
-                let $inputOpis = $("<input>", {
-                type: "text",
-                class: "form-control form-control-sm edycja-opis",
-                value: op.opis
+                this.style.setProperty("--mx", x.toFixed(1) + "%")
+                this.style.setProperty("--my", y.toFixed(1) + "%")
             })
 
-            let $selectKat = $("<select>", {
-                class: "form-select form-select-sm edycja-kategoria"
-            })
-            let kategorie = ["Jedzenie", "Transport", "Rozrywka", "Rachunki", "Wynagrodzenie"]
-            for(let k=0; k<kategorie.length; k++){
-                let kat = kategorie[k]
-                let $opt = $("<option>", {value: kat, text: kat})
-                if(kat === op.kategoria){
-                    $opt.prop("selected", true)
+
+            // ltkftn cnhjre rfnbujhbq
+            // дедалет строку категорий
+            function zbudujWierszKategorii(nazwa, kwota, procent, czyOstatni) {
+                let procentZaokraglony = Math.round(procent)
+
+                let szerokoscPaska = procent
+                if (szerokoscPaska > 100) {
+                    szerokoscPaska = 100
                 }
-                $selectKat.append($opt)
+                if (szerokoscPaska < 0) {
+                    szerokoscPaska = 0
+                }
+
+                let klasaMarginesu = "mb-3"
+                if (czyOstatni) {
+                    klasaMarginesu = "mb-0"
+                }
+
+                let $wiersz = $("<div>").addClass(klasaMarginesu)
+
+                let $naglowek = $("<div>").addClass("d-flex justify-content-between small mb-1")
+                $naglowek.append($("<span>").text(nazwa))
+                $naglowek.append(
+                    $("<span>").append(
+                        $("<strong>").text(kwota.toFixed(2) + " zł"),
+                        $("<span>").text(" (" + procentZaokraglony + "%)")
+                    )
+                )
+
+                let $pasekTlo = $("<div>")
+                    .addClass("progress")
+                    .css("height", "10px")
+
+                let $pasekWypelnienie = $("<div>")
+                    .addClass("progress-bar ")
+                    .attr("role", "progressbar")
+                    .css("width", szerokoscPaska.toFixed(1) + "%")
+
+                $pasekTlo.append($pasekWypelnienie)
+                $wiersz.append($naglowek, $pasekTlo)
+
+                return $wiersz
             }
 
-            let $inputKwota = $("<input>", {
-                type: "number",
-                step: "0.01",
-                min: "0.01",
-                class: "form-control form-control-sm text-end edycja-kwota",
-                value: op.kwota
+            // обновляет категори
+            function odswiezKategorie() {
+                let $glowne = $("#glowneKategorie")
+                let $reszta = $("#resztaKategorii")
+                let $btn = $("#btnSprawdzKategorie")
+
+                $glowne.empty()
+                $reszta.empty()
+
+                let sumyPoKategoriach = {}
+                let sumaWydatkow = 0
+
+                for (let i = 0; i < operacje.length; i++) {
+                    let op = operacje[i]
+                    if (op.typ === "wydatek") {
+                        if (typeof sumyPoKategoriach[op.kategoria] === "undefined") {
+                            sumyPoKategoriach[op.kategoria] = 0
+                        }
+                        sumyPoKategoriach[op.kategoria] = sumyPoKategoriach[op.kategoria] + op.kwota
+                        sumaWydatkow = sumaWydatkow + op.kwota
+                    }
+                }
+
+                let listaKategorii = Object.keys(sumyPoKategoriach)
+                    .map(function (kat) {
+                        let procent = 0
+                        if (sumaWydatkow > 0) {
+                            procent = (sumyPoKategoriach[kat] / sumaWydatkow) * 100
+                        }
+
+                        return {
+                            nazwa: kat,
+                            kwota: sumyPoKategoriach[kat],
+                            procent: procent
+                        }
+                    })
+                    .sort(function (a, b) {
+                        return b.kwota - a.kwota
+                    })
+
+                if (listaKategorii.length === 0) {
+                    $glowne.append($("<p>").addClass("mb-0 small").text("Brak wydatków w tym okresie."))
+                    $btn.hide()
+                    return
+                }
+
+                let limitGlownych = 2
+                for (let i = 0; i < listaKategorii.length && i < limitGlownych; i++) {
+                    let item = listaKategorii[i]
+                    let czyOstatniWGlownych = false
+                    if (i === limitGlownych - 1) {
+                        czyOstatniWGlownych = true
+                    }
+                    if (i === listaKategorii.length - 1) {
+                        czyOstatniWGlownych = true
+                    }
+
+                    $glowne.append(
+                        zbudujWierszKategorii(item.nazwa, item.kwota, item.procent, czyOstatniWGlownych)
+                    )
+                }
+
+                if (listaKategorii.length > limitGlownych) {
+                    $btn.show()
+                    for (let i = limitGlownych; i < listaKategorii.length; i++) {
+                        let item = listaKategorii[i]
+                        let czyOstatniWReszcie = false
+                        if (i === listaKategorii.length - 1) {
+                            czyOstatniWReszcie = true
+                        }
+
+                        $reszta.append(
+                            zbudujWierszKategorii(item.nazwa, item.kwota, item.procent, czyOstatniWReszcie)
+                        )
+                    }
+                } else {
+                    $btn.hide()
+                    $reszta.hide()
+                    $btn.text("Sprawdź")
+                }
+            }
+
+            // чтение фильров
+            function pobierzPrzefiltrowaneISortowaneOperacje() {
+                let wybranyTyp = $("#filtrTyp").val()
+                let wybranaKategoria = $("#filtrKategoria").val()
+                let kierunekSortowania = $("#sortowanieKwota").val()
+
+                let przefiltrowane = []
+
+                for (let i = 0; i < operacje.length; i++) {
+                    let op = operacje[i]
+
+                    let pasujeTyp = false
+                    if (wybranyTyp === "wszystkie") {
+                        pasujeTyp = true
+                    } else if (op.typ === wybranyTyp) {
+                        pasujeTyp = true
+                    }
+
+                    let pasujeKategoria = false
+                    if (wybranaKategoria === "wszystkie") {
+                        pasujeKategoria = true
+                    } else if (op.kategoria === wybranaKategoria) {
+                        pasujeKategoria = true
+                    }
+
+                    if (pasujeTyp) {
+                        if (pasujeKategoria) {
+                            przefiltrowane.push(op)
+                        }
+                    }
+                }
+
+                let wynik = []
+                for (let i = 0; i < przefiltrowane.length; i++) {
+                    wynik.push(przefiltrowane[i])
+                }
+
+                if (kierunekSortowania === "rosnaco") {
+                    wynik.sort(function (a, b) {
+                        return a.kwota - b.kwota
+                    })
+                } else if (kierunekSortowania === "malejaco") {
+                    wynik.sort(function (a, b) {
+                        return b.kwota - a.kwota
+                    })
+                }
+
+                return wynik
+            }
+
+            function odswiezTabele() {
+                let $tbody = $("#tabelaOperacji")
+                $tbody.empty()
+
+                let widoczneOperacje = pobierzPrzefiltrowaneISortowaneOperacje()
+                let sumaWidocznych = 0
+
+                for (let i = 0; i < widoczneOperacje.length; i++) {
+                    let op = widoczneOperacje[i]
+
+                    let czyPrzychod = false
+                    if (op.typ === "przychod") {
+                        czyPrzychod = true
+                    }
+
+                    if (czyPrzychod) {
+                        sumaWidocznych = sumaWidocznych + op.kwota
+                    } else {
+                        sumaWidocznych = sumaWidocznych - op.kwota
+                    }
+
+                    let $tr = $("<tr>").attr("data-id", op.id)
+
+                    if (edytowaneId === op.id) {
+                        let $inputOpis = $("<input>", {
+                            type: "text",
+                            class: "form-control form-control-sm edycja-opis",
+                            value: op.opis
+                        })
+
+                        let $selectKat = $("<select>", {
+                            class: "form-select form-select-sm edycja-kategoria"
+                        })
+                        let kategorie = ["Jedzenie", "Transport", "Rozrywka", "Rachunki", "Wynagrodzenie"]
+                        for (let k = 0; k < kategorie.length; k++) {
+                            let kat = kategorie[k]
+                            let $opt = $("<option>", {value: kat, text: kat})
+                            if (kat === op.kategoria) {
+                                $opt.prop("selected", true)
+                            }
+                            $selectKat.append($opt)
+                        }
+
+                        let $inputKwota = $("<input>", {
+                            type: "number",
+                            step: "0.01",
+                            min: "0.01",
+                            class: "form-control form-control-sm text-end edycja-kwota",
+                            value: op.kwota
+                        })
+
+                        $tr.append($("<td>").append($inputOpis))
+                        $tr.append($("<td>").append($selectKat))
+                        $tr.append($("<td>").addClass("text-end").append($inputKwota))
+                        $tr.append(
+                            $("<td>").addClass("text-end").append(
+                                $("<button>", {
+                                    type: "button",
+                                    class: "btn btn-sm btn-potwierdz rounded-pill me-1",
+                                    css: {
+                                        backgroundColor: "rgb(218, 200, 253)",
+                                        color: "#000"
+                                    },
+                                    text: "Potwierdź"
+                                }),
+                                $("<button>", {
+                                    type: "button",
+                                    class: "btn btn-danger btn-sm btn-usun rounded-pill",
+                                    text: "Usuń"
+                                })
+                            )
+                        )
+                    } else {
+                        let klasaKwoty = "text-danger"
+                        let znak = "- "
+                        if (czyPrzychod) {
+                            klasaKwoty = "text-success"
+                            znak = "+ "
+                        }
+
+                        let kwotaFormat = znak + op.kwota.toFixed(2) + " zł"
+
+                        $tr.append($("<td>").text(op.opis))
+                        $tr.append($("<td>").text(op.kategoria))
+                        $tr.append($("<td>").addClass("text-end fw-bold " + klasaKwoty).text(kwotaFormat))
+                        $tr.append(
+                            $("<td>").addClass("text-end").append(
+                                $("<button>", {
+                                    type: "button",
+                                    class: "btn btn-outline-secondary btn-sm btn-edytuj rounded-pill me-1",
+                                    text: "Edytuj"
+                                }),
+                                $("<button>", {
+                                    type: "button",
+                                    class: "btn btn-danger btn-sm btn-usun rounded-pill",
+                                    text: "Usuń"
+                                })
+                            )
+                        )
+                    }
+
+                    $tbody.append($tr)
+                }
+
+                $("#sumaWidocznych").text(sumaWidocznych.toFixed(2) + " zł")
+                odswiezPodsumowanie()
+                odswiezKategorie()
+            }
+
+            // ф проверяющая два лм места послек запятой у числа
+            function czyPoprawnaKwotaZDwomaMiejscami(tekstKwoty) {
+                let oczyszczony = tekstKwoty.trim()
+                oczyszczony = oczyszczony.replace(",", ".")
+
+                if (oczyszczony === "") {
+                    return false
+                }
+
+                let czesci = oczyszczony.split(".")
+
+                if (czesci.length > 2) {
+                    return false
+                }
+
+                let czescCalkowita = czesci[0]
+                if (czescCalkowita === "") {
+                    return false
+                }
+
+                for (let i = 0; i < czescCalkowita.length; i++) {
+                    let znak = czescCalkowita[i]
+                    if (znak < "0") {
+                        return false
+                    }
+                    if (znak > "9") {
+                        return false
+                    }
+                }
+
+                if (czesci.length === 2) {
+                    let czescUlamkowa = czesci[1]
+
+                    if (czescUlamkowa.length === 0) {
+                        return false
+                    }
+
+                    if (czescUlamkowa.length > 2) {
+                        return false
+                    }
+
+                    for (let j = 0; j < czescUlamkowa.length; j++) {
+                        let cyfra = czescUlamkowa[j]
+                        if (cyfra < "0") {
+                            return false
+                        }
+                        if (cyfra > "9") {
+                            return false
+                        }
+                    }
+                }
+
+                let liczba = parseFloat(oczyszczony)
+
+                if (isNaN(liczba)) {
+                    return false
+                }
+
+                if (liczba <= 0) {
+                    return false
+                }
+
+                return true
+            }
+
+            // логика ОРФМ  
+            // открвть фомк
+            $("#btnDodajSzybko").on("click", function () {
+                $("#edytujId").val("")
+                $("#tytulFormularza").text("Nowa operacja")
+                $("#btnZapiszOperacje").text("Dodaj")
+                $("#bladFormularza").hide().text("")
+                $("#sekcjaFormularza").slideDown()
+                $("#opisOperacji").focus()
             })
 
-            $tr.append($("<td>").append($inputOpis))
-            $tr.append($("<td>").append($selectKat))
-            $tr.append($("<td>").addClass("text-end").append($inputKwota))
-            $tr.append(
-                $("<td>").addClass("text-end").append(
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-sm btn-potwierdz rounded-pill me-1",
-                        css: {
-                            backgroundColor: "rgb(218, 200, 253)",
-                            color: "#000"
-                        },
-                        text: "Potwierdź"
-                    }),
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-danger btn-sm btn-usun rounded-pill",
-                        text: "Usuń"
-                    })
-                )
-            )
-        }else{
-            let klasaKwoty = "text-danger"
-            let znak = "- "
-            if(czyPrzychod){
-                klasaKwoty = "text-success"
-                znak = "+ "
-            }
+            // закрывть формы
+            $("#btnZamknijFormularz").on("click", function () {
+                $("#sekcjaFormularza").slideUp()
+            })
 
-            let kwotaFormat = znak + op.kwota.toFixed(2) + " zł"
+            // очистка ф
+            $("#btnWyczyscFormularz").on("click", function () {
+                $("#formularzOperacji")[0].reset()
+                $("#edytujId").val("")
+                $("#tytulFormularza").text("Nowa operacja")
+                $("#btnZapiszOperacje").text("Dodaj")
+                $("#bladFormularza").hide().text("")
+            })
 
-            $tr.append($("<td>").text(op.opis))
-            $tr.append($("<td>").text(op.kategoria))
-            $tr.append($("<td>").addClass("text-end fw-bold " + klasaKwoty).text(kwotaFormat))
-            $tr.append(
-                $("<td>").addClass("text-end").append(
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-outline-secondary btn-sm btn-edytuj rounded-pill me-1",
-                        text: "Edytuj"
-                    }),
-                    $("<button>", {
-                        type: "button",
-                        class: "btn btn-danger btn-sm btn-usun rounded-pill",
-                        text: "Usuń"
-                    })
-                )
-            )
-        }
+            $("#btnSprawdzFiltry").on("click", function () {
+                let $sekcja = $("#sekcjaFiltrow")
+                let $btn = $(this)
 
-        $tbody.append($tr)
-    }
+                $sekcja.slideToggle(250, function () {
+                    if ($sekcja.is(":visible")) {
+                        $btn.text("Zwiń")
+                    } else {
+                        $btn.text("Sprawdź")
+                    }
+                })
+            })
 
-    $("#sumaWidocznych").text(sumaWidocznych.toFixed(2) + " zł")
-    odswiezPodsumowanie()
-    odswiezKategorie()
-}
+            $("#filtrTyp, #filtrKategoria, #sortowanieKwota").on("change", function () {
+                odswiezTabele()
+            })
 
-// ф проверяющая два лм места послек запятой у числа
- function czyPoprawnaKwotaZDwomaMiejscami(tekstKwoty){
-    let oczyszczony = tekstKwoty.trim()
-    oczyszczony = oczyszczony.replace(",", ".")
+            // ркдактирование траты
+            $("#tabelaOperacji").on("click", ".btn-edytuj", function () {
+                let id = Number($(this).closest("tr").attr("data-id"))
+                edytowaneId = id
+                odswiezTabele()
+                $("#tabelaOperacji tr[data-id='" + id + "'] .edycja-opis").focus()
+            })
 
-    if(oczyszczony === ""){
-        return false
-    }
+            $("#tabelaOperacji").on("click", ".btn-potwierdz", function () {
+                let $tr = $(this).closest("tr")
+                let id = Number($tr.attr("data-id"))
 
-    let czesci = oczyszczony.split(".")
+                let $inputOpis = $tr.find(".edycja-opis")
+                let $selectKategoria = $tr.find(".edycja-kategoria")
+                let $inputKwota = $tr.find(".edycja-kwota")
 
-    if(czesci.length>2){
-        return false
-    }
+                let nowyOpis = $inputOpis.val().trim()
+                let nowaKategoria = $selectKategoria.val()
+                let nowaKwotaTekst = $inputKwota.val().trim().replace(",", ".")
 
-    let czescCalkowita = czesci[0]
-    if(czescCalkowita === ""){
-        return false
-    }
+                $inputOpis.removeClass("is-invalid")
+                $inputKwota.removeClass("is-invalid")
 
-    for(let i=0; i<czescCalkowita.length; i++){
-        let znak = czescCalkowita[i]
-        if(znak<"0"){
-            return false
-        }
-        if(znak>"9"){
-            return false
-        }
-    }
+                if (nowyOpis === "") {
+                    $inputOpis.addClass("is-invalid")
+                    return
+                }
 
-    if(czesci.length === 2){
-        let czescUlamkowa = czesci[1]
+                let czyKwotaPoprawna = czyPoprawnaKwotaZDwomaMiejscami(nowaKwotaTekst)
 
-        if(czescUlamkowa.length === 0){
-            return false
-        }
+                if (czyKwotaPoprawna === false) {
+                    $inputKwota.addClass("is-invalid")
+                    return
+                }
 
-        if(czescUlamkowa.length>2){
-            return false
-        }
+                let nowaKwota = parseFloat(nowaKwotaTekst)
 
-        for(let j=0; j<czescUlamkowa.length; j++){
-            let cyfra = czescUlamkowa[j]
-            if(cyfra<"0"){
-                return false
-            }
-            if(cyfra>"9"){
-                return false
-            }
-        }
-    }
+                for (let i = 0; i < operacje.length; i++) {
+                    if (operacje[i].id === id) {
+                        operacje[i].opis = nowyOpis
+                        operacje[i].kategoria = nowaKategoria
+                        operacje[i].kwota = nowaKwota
+                        break
+                    }
+                }
 
-    let liczba = parseFloat(oczyszczony)
+                edytowaneId = null
+                zapiszOperacjeWStorage()
+                odswiezTabele()
+            })
 
-    if(isNaN(liczba)){
-        return false
-    }
+            // удаление  траты
+            $("#tabelaOperacji").on("click", ".btn-usun", function () {
+                let id = Number($(this).closest("tr").attr("data-id"))
+                let nowyLista = []
 
-    if(liczba<=0){
-        return false
-    }
+                for (let i = 0; i < operacje.length; i++) {
+                    if (operacje[i].id !== id) {
+                        nowyLista.push(operacje[i])
+                    }
+                }
 
-    return true
-}
+                operacje = nowyLista
 
-// логика ОРФМ  
-            // открвть фомк
-    $("#btnDodajSzybko").on("click", function(){
-    $("#edytujId").val("")
-    $("#tytulFormularza").text("Nowa operacja")
-    $("#btnZapiszOperacje").text("Dodaj")
-    $("#bladFormularza").hide().text("")
-    $("#sekcjaFormularza").slideDown()
-    $("#opisOperacji").focus()
-})
+                if (edytowaneId === id) {
+                    edytowaneId = null
+                }
 
-// закрывть формы
-$("#btnZamknijFormularz").on("click", function(){
-    $("#sekcjaFormularza").slideUp()
-})
+                zapiszOperacjeWStorage()
+                odswiezTabele()
+            })
 
-// очистка ф
-$("#btnWyczyscFormularz").on("click", function(){
-    $("#formularzOperacji")[0].reset()
-    $("#edytujId").val("")
-    $("#tytulFormularza").text("Nowa operacja")
-    $("#btnZapiszOperacje").text("Dodaj")
-    $("#bladFormularza").hide().text("")
-})
+            // обновляем обработчик отправки фшрмф
+            $("#formularzOperacji").on("submit", function (e) {
+                e.preventDefault();
 
-$("#btnSprawdzFiltry").on("click", function(){
-    let $sekcja = $("#sekcjaFiltrow")
-    let $btn = $(this)
+                let typ = $("#typOperacji").val();
+                let opis = $("#opisOperacji").val().trim();
+                let kategoria = $("#kategoriaOperacji").val();
+                let kwotaTekstRaw = $("#kwotaOperacji").val();
+                let kwotaTekst = kwotaTekstRaw.trim().replace(",", ".");
 
-    $sekcja.slideToggle(250, function(){
-        if($sekcja.is(":visible")){
-            $btn.text("Zwiń")
-        }else{
-            $btn.text("Sprawdź")
-        }
-    })
-})
+                if (opis === "") {
+                    $("#bladFormularza").text("Wpisz opis operacji.").show();
+                    return;
+                }
 
-$("#filtrTyp, #filtrKategoria, #sortowanieKwota").on("change", function(){
-    odswiezTabele()
-})
+                if (kategoria === "") {
+                    $("#bladFormularza").text("Wybierz kategorię.").show();
+                    return;
+                }
 
-// ркдактирование траты
-$("#tabelaOperacji").on("click", ".btn-edytuj", function(){
-    let id = Number($(this).closest("tr").attr("data-id"))
-    edytowaneId = id
-    odswiezTabele()
-    $("#tabelaOperacji tr[data-id='" + id + "'] .edycja-opis").focus()
-})
+                let czyKwotaPoprawna = czyPoprawnaKwotaZDwomaMiejscami(kwotaTekst);
 
-$("#tabelaOperacji").on("click", ".btn-potwierdz", function(){
-    let $tr = $(this).closest("tr")
-    let id = Number($tr.attr("data-id"))
+                if (czyKwotaPoprawna === false) {
+                    $("#bladFormularza").text("Podaj poprawną kwotę większą od 0 (maksymalnie 2 miejsca po przecinku).").show();
+                    return;
+                }
 
-    let $inputOpis = $tr.find(".edycja-opis")
-    let $selectKategoria = $tr.find(".edycja-kategoria")
-    let $inputKwota = $tr.find(".edycja-kwota")
+                let kwota = parseFloat(kwotaTekst);
 
-    let nowyOpis = $inputOpis.val().trim()
-    let nowaKategoria = $selectKategoria.val()
-    let nowaKwotaTekst = $inputKwota.val().trim().replace(",", ".")
+                $("#bladFormularza").hide().text("");
 
-    $inputOpis.removeClass("is-invalid")
-    $inputKwota.removeClass("is-invalid")
+                operacje.push({
+                    id: kolejnyId++,
+                    typ: typ,
+                    opis: opis,
+                    kategoria: kategoria,
+                    kwota: kwota
+                });
 
-    if(nowyOpis === ""){
-        $inputOpis.addClass("is-invalid")
-        return
-    }
+                zapiszOperacjeWStorage();
+                odswiezTabele();
 
-    let czyKwotaPoprawna = czyPoprawnaKwotaZDwomaMiejscami(nowaKwotaTekst)
+                $("#formularzOperacji")[0].reset();
+                $("#opisOperacji").focus();
+            });
 
-    if(czyKwotaPoprawna === false){
-        $inputKwota.addClass("is-invalid")
-        return
-    }
+            // открытие остальныз категорий при надатии на кнопку
+            $("#btnSprawdzKategorie").on("click", function () {
+                let $reszta = $("#resztaKategorii")
+                let $btn = $(this)
 
-    let nowaKwota = parseFloat(nowaKwotaTekst)
+                $reszta.slideToggle(250, function () {
+                    if ($reszta.is(":visible")) {
+                        $btn.text("Zwiń")
+                    } else {
+                        $btn.text("Sprawdź")
+                    }
+                })
+            })
 
-    for(let i=0; i<operacje.length; i++){
-        if(operacje[i].id === id){
-            operacje[i].opis = nowyOpis
-            operacje[i].kategoria = nowaKategoria
-            operacje[i].kwota = nowaKwota
-            break
-        }
-    }
-
-    edytowaneId = null
-    zapiszOperacjeWStorage()
-    odswiezTabele()
-})
-
-// удаление  траты
-$("#tabelaOperacji").on("click", ".btn-usun", function(){
-    let id = Number($(this).closest("tr").attr("data-id"))
-    let nowyLista = []
-
-    for(let i=0; i<operacje.length; i++){
-        if(operacje[i].id !== id){
-            nowyLista.push(operacje[i])
-        }
-    }
-
-    operacje = nowyLista
-
-    if(edytowaneId === id){
-        edytowaneId = null
-    }
-
-    zapiszOperacjeWStorage()
-    odswiezTabele()
-})
-
-// обновляем обработчик отправки фшрмф
-$("#formularzOperacji").on("submit", function (e) {
-    e.preventDefault();
-
-    let typ = $("#typOperacji").val();
-    let opis = $("#opisOperacji").val().trim();
-    let kategoria = $("#kategoriaOperacji").val();
-    let kwotaTekstRaw = $("#kwotaOperacji").val();
-    let kwotaTekst = kwotaTekstRaw.trim().replace(",", ".");
-
-    if (opis === "") {
-        $("#bladFormularza").text("Wpisz opis operacji.").show();
-        return;
-    }
-
-    if (kategoria === "") {
-        $("#bladFormularza").text("Wybierz kategorię.").show();
-        return;
-    }
-
-    let czyKwotaPoprawna = czyPoprawnaKwotaZDwomaMiejscami(kwotaTekst);
-
-    if (czyKwotaPoprawna === false) {
-        $("#bladFormularza").text("Podaj poprawną kwotę większą od 0 (maksymalnie 2 miejsca po przecinku).").show();
-        return;
-    }
-
-    let kwota = parseFloat(kwotaTekst);
-
-    $("#bladFormularza").hide().text("");
-
-    operacje.push({
-        id: kolejnyId++,
-        typ: typ,
-        opis: opis,
-        kategoria: kategoria,
-        kwota: kwota
-    });
-
-    zapiszOperacjeWStorage();
-    odswiezTabele();
-
-    $("#formularzOperacji")[0].reset();
-    $("#opisOperacji").focus();
-});
-
-    // открытие остальныз категорий при надатии на кнопку
-$("#btnSprawdzKategorie").on("click", function(){
-    let $reszta = $("#resztaKategorii")
-    let $btn = $(this)
-
-    $reszta.slideToggle(250, function(){
-        if($reszta.is(":visible")){
-            $btn.text("Zwiń")
-        }else{
-            $btn.text("Sprawdź")
-        }
-    })
-})
-
-odswiezTabele();
-odswiezPodsumowanie();
+            odswiezTabele();
+            odswiezPodsumowanie();
         });
     </script>
 </body>
