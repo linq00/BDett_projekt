@@ -1,0 +1,13 @@
+body{
+    background-color: rgba(218, 200, 253, 0.405);
+}
+
+#zestawienieKategorii {
+    position: relative;
+}
+
+#zestawienieKategorii .progress-bar {
+    background-color:  rgba(185, 159, 236, 0.545);
+
+    
+}
