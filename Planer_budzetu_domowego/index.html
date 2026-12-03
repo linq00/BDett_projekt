@@ -22,7 +22,8 @@
                 <p class="mb-0 mx-3" id="dzisiejszaData"></p>
             </div>
         </div>
-        <!-- блок с периодом и датой  -->
+
+        <!-- блок с периодом и датой -->
         <div class="row mb-3">
             <div class="col-sm-12">
                 <div class="bg-white rounded-pill shadow-sm d-flex justify-content-center align-items-center">
@@ -33,17 +34,19 @@
                 </div>
             </div>
         </div>
-        <!-- подсумованеи -->
+
         <div class="row mb-3">
+            <!-- подсумованеи -->
             <div class="col-sm-7 mb-2 mb-sm-0">
-                <div class="bg-white border rounded p-3 shadow-sm karta-plynna">
+                <div class="bg-white border rounded p-3 shadow-sm karta-plynna mb-3">
                     <div class="d-flex justify-content-between align-items-start text-start mb-3">
                         <div>
                             <h2>SALDO BUDŻETU</h2>
                             <h2 class="fw-bold mt-1 mb-1" id="saldoKwota">0.00 zł</h2>
                             <p class="mb-0">Różnica między przychodami a wydatkami</p>
                         </div>
-                        <button type="button" class="btn btn-outline theme-inverse btn-lg rounded-pill "  style="background-color: rgb(255, 202, 227);" id="btnDodajSzybko">+ Dodaj</button>
+                        <button type="button" class="btn btn-outline theme-inverse btn-lg rounded-pill"
+                            style="background-color: rgb(255, 202, 227);" id="btnDodajSzybko">+ Dodaj</button>
                     </div>
 
                     <div class="row text-center">
@@ -67,38 +70,10 @@
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- будущий блок с проуентами категориями -->
-            <div class="col-sm-5">
-                <div class="bg-white border rounded p-3 shadow-sm text-start" id="zestawienieKategorii">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="fw-bold mb-0">Wydatki według kategorii</h5>
-                        <button type="button" style="background-color: rgb(218, 200, 253);"
-                            class="btn btn-acces rounded-pill" id="btnSprawdzKategorie">Sprawdź</button>
-                    </div>
-
-                    <!-- которые видны по дкыолту -->
-                    <div id="glowneKategorie"></div>
-
-                    <!-- после нажатия справдь -->
-                    <div id="resztaKategorii" style="display: none;"></div>
-                </div>
-            </div>
-
-
-
-
-
-
-
-            
-        </div>
-
-        <!-- форма -->
-        <div class="row mb-3" id="sekcjaFormularza" style="display: none;">
-            <div class="col-sm-7">
-                <div class="bg-white border rounded p-3 shadow-sm text-start">
+                <!--фома-->
+                <div class="bg-white border rounded p-3 shadow-sm text-start" id="sekcjaFormularza"
+                    style="display: none;">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="fw-bold mb-0" id="tytulFormularza">Nowa operacja</h5>
                         <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm"
@@ -121,11 +96,6 @@
                                 <label for="kategoriaOperacji" class="form-label mb-1">Kategoria</label>
                                 <select class="form-select" id="kategoriaOperacji">
                                     <option value="">-- Wybierz kategorię --</option>
-                                    <option value="Jedzenie">Jedzenie</option>
-                                    <option value="Transport">Transport</option>
-                                    <option value="Rozrywka">Rozrywka</option>
-                                    <option value="Rachunki">Rachunki</option>
-                                    <option value="Wynagrodzenie">Wynagrodzenie</option>
                                 </select>
                             </div>
                         </div>
@@ -143,130 +113,152 @@
                                     placeholder="0.00">
                             </div>
                         </div>
+                        <!-- появляющаяящя панель при нажатии даб кат  -->
+                        <div class="border rounded bg-light p-3 mt-2 mb-2" id="panelNowejKategorii"
+                            style="display: none;">
+                            <div class="fw-bold mb-2">Nowa kategoria</div>
+
+                            <div class="row">
+                                <div class="col-sm-5 mb-2">
+                                    <label for="nowaNazwaKategorii" class="form-label mb-1">Nazwa kategorii</label>
+                                    <input type="text" class="form-control form-control-sm" id="nowaNazwaKategorii"
+                                        placeholder="Np. Siłownia / Freelance">
+                                </div>
+
+                                <div class="col-sm-4 mb-2">
+                                    <label for="nowyTypKategorii" class="form-label mb-1">Typ kategorii</label>
+                                    <select class="form-select form-select-sm" id="nowyTypKategorii">
+                                        <option value="wydatek">Wydatek</option>
+                                        <option value="przychod">Przychód</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-3 mb-2">
+                                    <label for="nowyKolorKategorii" class="form-label mb-1">Kolor paska</label>
+                                    <input type="color" class="form-control form-control-color form-control-sm w-100"
+                                        id="nowyKolorKategorii" value="#b99fec">
+                                </div>
+                            </div>
+
+                            <div class="alert alert-danger py-1 px-2 small mb-2" id="bladNowejKategorii"
+                                style="display: none;"></div>
+
+                            <div>
+                                <button type="button" style="background-color: rgb(218, 200, 253);"
+                                    class="btn btn-accent rounded-pill btn-sm" id="btnZapiszNowaKategorie">Utwórz
+                                    kategorię</button>
+                                <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm"
+                                    id="btnAnulujNowaKategorie">Anuluj</button>
+                            </div>
+                        </div>
 
                         <div class="alert alert-danger mt-2 mb-2" id="bladFormularza" style="display: none;"></div>
 
                         <div class="mt-2">
-                            <button type="submit" style="background-color: rgb(218, 200, 253);" class="btn btn-accent rounded-pill" id="btnZapiszOperacje">Dodaj</button>
-                            <button type="button" class="btn btn-light border rounded-pill" id="btnWyczyscFormularz">Wyczyść</button>
+                            <button type="submit" style="background-color: rgb(218, 200, 253);"
+                                class="btn btn-accent rounded-pill" id="btnZapiszOperacje">Dodaj</button>
+                            <button type="button" class="btn btn-light border rounded-pill"
+                                id="btnWyczyscFormularz">Wyczyść</button>
                         </div>
                     </form>
                 </div>
             </div>
-        </div>
-        <div class="col-sm-5"></div>
 
 
+            <div class="col-sm-5">
+                <div id="kartaPrzelacznik" class="bg-white border rounded p-3 shadow-sm text-start">
+                    <!-- переключалка -->
+                    <ul class="nav nav-pills mb-3" id="przelacznikWidokow" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active rounded-pill" id="tab-lista-operacji" data-bs-toggle="tab"
+                                data-bs-target="#pane-lista-operacji" type="button" role="tab"
+                                aria-controls="pane-lista-operacji" aria-selected="true">Lista operacji</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-pill" id="tab-kategorie-procenty" data-bs-toggle="tab"
+                                data-bs-target="#panelKategorieProcenty" type="button" role="tab"
+                                aria-controls="panelKategorieProcenty" aria-selected="false">Wydatki %</button>
+                        </li>
+                    </ul>
 
 
+                    <div class="tab-content" id="zawartoscWidokow">
+                        <!-- список операций -->
+                        <div class="tab-pane fade show active" id="pane-lista-operacji" role="tabpanel"
+                            aria-labelledby="tab-lista-operacji" tabindex="0">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">Lista operacji</h5>
+                                <button type="button" style="background-color: rgb(218, 200, 253);"
+                                    class="btn btn-accent rounded-pill btn-sm" id="btnSprawdzFiltry">Filtry</button>
+                            </div>
 
+                            <!-- фильтры -->
+                            <div class="row mb-3" id="sekcjaFiltrow" style="display: none;">
+                                <div class="col-sm-4 mb-2">
+                                    <label for="filtrTyp" class="form-label mb-1">Typ operacji</label>
+                                    <select class="form-select form-select-sm" id="filtrTyp">
+                                        <option value="wszystkie">Wszystkie</option>
+                                        <option value="przychod">Przychód (+)</option>
+                                        <option value="wydatek">Wydatek (-)</option>
+                                    </select>
+                                </div>
 
+                                <div class="col-sm-4 mb-2">
+                                    <label for="filtrKategoria" class="form-label mb-1">Kategoria</label>
+                                    <select class="form-select form-select-sm" id="filtrKategoria">
+                                        <option value="wszystkie">Wszystkie kategorie</option>
+                                    </select>
+                                </div>
 
+                                <div class="col-sm-4 mb-2">
+                                    <label for="sortowanieKwota" class="form-label mb-1">Sortuj po kwocie</label>
+                                    <select class="form-select form-select-sm" id="sortowanieKwota">
+                                        <option value="brak">Domyślnie</option>
+                                        <option value="rosnaco">Kwota: rosnąco</option>
+                                        <option value="malejaco">Kwota: malejąco</option>
+                                    </select>
+                                </div>
+                            </div>
 
+                            <!-- таблица -->
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-2">
+                                    <thead>
+                                        <tr>
+                                            <th>Opis</th>
+                                            <th>Kategoria</th>
+                                            <th class="text-end">Kwota</th>
+                                            <th class="text-end">Akcje</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelaOperacji"></tbody>
+                                </table>
+                            </div>
 
-
-
-
-
-
-
-
-
-
-
-        <div class="row mt-3 mb-3">
-            <div class="col-sm-12">
-                <div class="bg-white border rounded p-3 shadow-sm text-start">
-                    <!--  Lista operacji -->
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="fw-bold mb-0">Lista operacji</h5>
-                        <button type="button" style="background-color: rgb(218, 200, 253);"
-                            class="btn btn-accent rounded-pill" id="btnSprawdzFiltry">Filtry</button>
-                    </div>
-                    <!-- фильтры -->
-                    <div class="row mb-3" id="sekcjaFiltrow" style="display: none;">
-                        <div class="col-sm-4 mb-2">
-                            <label for="filtrTyp" class="form-label mb-1">Typ operacji</label>
-                            <select class="form-select" id="filtrTyp">
-                                <option value="wszystkie">Wszystkie</option>
-                                <option value="przychod">Przychód (+)</option>
-                                <option value="wydatek">Wydatek (-)</option>
-                            </select>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                                <span class="fw-bold fs-4">= Suma widocznych operacji</span>
+                                <span class="fw-bold fs-4" id="sumaWidocznych">0.00 zł</span>
+                            </div>
                         </div>
 
-                        <div class="col-sm-4 mb-2">
-                            <label for="filtrKategoria" class="form-label mb-1">Kategoria</label>
-                            <select class="form-select" id="filtrKategoria">
-                                <option value="wszystkie">Wszystkie kategorie</option>
-                                <option value="Jedzenie">Jedzenie</option>
-                                <option value="Transport">Transport</option>
-                                <option value="Rozrywka">Rozrywka</option>
-                                <option value="Rachunki">Rachunki</option>
-                                <option value="Wynagrodzenie">Wynagrodzenie</option>
-                            </select>
-                        </div>
+                        <!-- кат с процентами -->
+                        <div class="tab-pane fade" id="panelKategorieProcenty" role="tabpanel"
+                            aria-labelledby="tab-kategorie-procenty" tabindex="0">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">Wydatki według kategorii</h5>
+                                <button type="button" style="background-color: rgb(218, 200, 253);"
+                                    class="btn btn-acces rounded-pill btn-sm" id="btnSprawdzKategorie">Sprawdź</button>
+                            </div>
 
-                        <div class="col-sm-4 mb-2">
-                            <label for="sortowanieKwota" class="form-label mb-1">Sortuj po kwocie</label>
-                            <select class="form-select" id="sortowanieKwota">
-                                <option value="brak">Domyślnie</option>
-                                <option value="rosnaco">Kwota: rosnąco</option>
-                                <option value="malejaco">Kwota: malejąco</option>
-                            </select>
+                            <div id="glowneKategorie"></div>
+                            <div id="resztaKategorii" style="display: none;"></div>
                         </div>
                     </div>
-                    <!-- филтрв -->
-
-                    <!-- тфблица -->
-                    <div class="table-responsive">
-                        <table class="table align-middle mb-2">
-                            <thead>
-                                <tr>
-                                    <th>Opis</th>
-                                    <th>Kategoria</th>
-                                    <th class="text-end">Kwota</th>
-                                    <th class="text-end">Akcje</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabelaOperacji">
-
-                                <tr>
-                                    <td>Wypłata</td>
-                                    <td>Wynagrodzenie</td>
-                                    <td class="text-end text-success fw-bold">+ 2490.00 zł</td>
-                                    <td class="text-end">
-                                        <button type="button"
-                                            class="btn btn-outline-secondary btn-sm btn-edytuj">Edytuj</button>
-                                        <button type="button"
-                                            class="btn btn-outline-danger btn-sm btn-usun">Usuń</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
-                        <span class="fw-bold fs-4">= Suma widocznych operacji</span>
-                        <span class="fw-bold fs-4" id="sumaWidocznych">2370.00 zł</span>
-                    </div>
-
                 </div>
             </div>
         </div>
-
-
-
-
-
-
-
-
-
-
-
-
     </div>
     <!-- все что до не трогать!!!! -->
-
     <script src="https://code.jquery.com/jquery-4.0.0.js"
         integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
     <script>
@@ -311,6 +303,12 @@
             const ostatniDzien = new Date(rok, miesiac + 1, 0).getDate();
 
             $("#zakresOkresu").text("1 " + nazwaMiesiaca + " – " + ostatniDzien + " " + nazwaMiesiaca);
+
+            // сбрсо
+            $("#btnDodajSzybko, #btnWyczyscFormularz").on("click", function () {
+                $("#typOperacji").val("wydatek")
+                wypelnijListeKategorii("")
+            })
 
             // gjgsnrf cltkfnm phfybkbot
             // попытака сдкелать -храниулиу
@@ -357,6 +355,303 @@
             let kolejnyId = obliczKolejnyId(operacje)
             let edytowaneId = null
             // попытака сдкелать -храниулиу
+
+
+            //
+            //хрфнилище для категорий
+            //
+
+            const KLUCZ_KATEGORII = "planer_budzetu_kategorie_v1"
+
+            let domyslneWydatki = [
+                {nazwa: "Jedzenie", kolor: "rgba(253, 156, 188, 0.85)"},
+                {nazwa: "Transport", kolor: "rgba(130, 198, 252, 0.85)"},
+                {nazwa: "Rozrywka", kolor: "rgba(124, 36, 196, 0.85)"},
+                {nazwa: "Rachunki", kolor: "rgba(95, 125, 246, 0.85)"},
+                {nazwa: "Inne wydatki", kolor: "rgba(185, 159, 236, 0.85)"}
+            ]
+
+            let domyslnePrzychody = [
+                {nazwa: "Wynagrodzenie", kolor: "rgba(233, 109, 252, 0.85)"},
+                {nazwa: "Przelew przychodzący", kolor: "rgba(134, 219, 178, 0.85)"},
+                {nazwa: "Premia", kolor: "rgba(255, 200, 124, 0.85)"},
+                {nazwa: "Zwrot", kolor: "rgba(130, 198, 252, 0.85)"},
+                {nazwa: "Inne przychody", kolor: "rgba(185, 159, 236, 0.85)"}
+            ]
+// все ок
+            function wczytajWlasneKategorieZStorage() {
+                let zapisanyTekst = localStorage.getItem(KLUCZ_KATEGORII)
+
+                if (zapisanyTekst === null) {
+                    return {
+                        wydatek: [],
+                        przychod: []
+                    }
+                }
+
+                try {
+                    let dane = JSON.parse(zapisanyTekst)
+                    let wynikWydatek = []
+                    let wynikPrzychod = []
+
+                    if (dane) {
+                        if (Array.isArray(dane.wydatek)) {
+                            wynikWydatek = dane.wydatek
+                        }
+                        if (Array.isArray(dane.przychod)) {
+                            wynikPrzychod = dane.przychod
+                        }
+                    }
+
+                    return {
+                        wydatek: wynikWydatek,
+                        przychod: wynikPrzychod
+                    }
+                } catch (blad) {
+                    return {
+                        wydatek: [],
+                        przychod: []
+                    }
+                }
+            }
+
+            function zapiszWlasneKategorieWStorage() {
+                let obiektDoZapisu = {
+                    wydatek: wlasneKategorie.wydatek,
+                    przychod: wlasneKategorie.przychod
+                }
+                localStorage.setItem(KLUCZ_KATEGORII, JSON.stringify(obiektDoZapisu))
+            }
+
+            let wlasneKategorie = wczytajWlasneKategorieZStorage()
+
+            function pobierzObiektyKategoriiDlaTypu(typOperacji) {
+                let baza = domyslneWydatki
+                let dodatkowe = wlasneKategorie.wydatek
+
+                if (typOperacji === "przychod") {
+                    baza = domyslnePrzychody
+                    dodatkowe = wlasneKategorie.przychod
+                }
+
+                let polaczone = []
+
+                for (let i = 0; i < baza.length; i++) {
+                    polaczone.push(baza[i])
+                }
+
+                for (let j = 0; j < dodatkowe.length; j++) {
+                    polaczone.push(dodatkowe[j])
+                }
+
+                return polaczone
+            }
+
+
+
+            function czyNazwaKategoriiIstniejeWTypie(nazwaKategorii, typOperacji) {
+                let lista = pobierzObiektyKategoriiDlaTypu(typOperacji)
+                let szukana = nazwaKategorii.toLowerCase()
+
+                for (let i = 0; i < lista.length; i++) {
+                    if (lista[i].nazwa.toLowerCase() === szukana) {
+                        return true
+                    }
+                }
+
+                return false
+            }
+
+
+            function znajdzKolorKategorii(nazwaKategorii) {
+                let wszystkieWydatki = pobierzObiektyKategoriiDlaTypu("wydatek")
+                for (let i = 0; i < wszystkieWydatki.length; i++) {
+                    if (wszystkieWydatki[i].nazwa === nazwaKategorii) {
+                        return wszystkieWydatki[i].kolor
+                    }
+                }
+
+                let wszystkiePrzychody = pobierzObiektyKategoriiDlaTypu("przychod")
+                for (let j = 0; j < wszystkiePrzychody.length; j++) {
+                    if (wszystkiePrzychody[j].nazwa === nazwaKategorii) {
+                        return wszystkiePrzychody[j].kolor
+                    }
+                }
+
+                return "rgba(185, 159, 236, 0.85)"
+            }
+
+            function odswiezFiltrKategorii() {
+                let $filtr = $("#filtrKategoria")
+                let obecnaWartosc = $filtr.val()
+
+                $filtr.empty()
+                $filtr.append(
+                    $("<option>", {
+                        value: "wszystkie",
+                        text: "Wszystkie kategorie"
+                    })
+                )
+
+                let wszystkie = []
+                let wydatki = pobierzObiektyKategoriiDlaTypu("wydatek")
+                let przychody = pobierzObiektyKategoriiDlaTypu("przychod")
+
+                for (let i = 0; i < wydatki.length; i++) {
+                    wszystkie.push(wydatki[i].nazwa)
+                }
+
+                for (let j = 0; j < przychody.length; j++) {
+                    let nazwaPrzy = przychody[j].nazwa
+                    let juzJest = false
+
+                    for (let k = 0; k < wszystkie.length; k++) {
+                        if (wszystkie[k] === nazwaPrzy) {
+                            juzJest = true
+                        }
+                    }
+
+                    if (juzJest === false) {
+                        wszystkie.push(nazwaPrzy)
+                    }
+                }
+
+                for (let m = 0; m < wszystkie.length; m++) {
+                    let nazwaKat = wszystkie[m]
+                    let $opt = $("<option>", {
+                        value: nazwaKat,
+                        text: nazwaKat
+                    })
+
+                    if (obecnaWartosc === nazwaKat) {
+                        $opt.prop("selected", true)
+                    }
+
+                    $filtr.append($opt)
+                }
+            }
+
+
+            function wypelnijListeKategorii(wybranaKategoria) {
+                let typ = $("#typOperacji").val()
+                let dostepneKategorie = pobierzObiektyKategoriiDlaTypu(typ)
+                let $select = $("#kategoriaOperacji")
+
+                $select.empty()
+                $select.append(
+                    $("<option>", {
+                        value: "",
+                        text: "-- Wybierz kategorię --"
+                    })
+                )
+
+                for (let i = 0; i < dostepneKategorie.length; i++) {
+                    let katObj = dostepneKategorie[i]
+                    let $opt = $("<option>", {
+                        value: katObj.nazwa,
+                        text: katObj.nazwa
+                    })
+
+                    if (wybranaKategoria === katObj.nazwa) {
+                        $opt.prop("selected", true)
+                    }
+
+                    $select.append($opt)
+                }
+
+                // пункт сощдания
+                $select.append(
+                    $("<option>", {
+                        value: "__nowa_kategoria__",
+                        text: "+ Dodaj kategorię"
+                    })
+                )
+            }
+
+
+            function zamknijPanelNowejKategorii() {
+                $("#panelNowejKategorii").slideUp(200)
+                $("#nowaNazwaKategorii").val("")
+                $("#bladNowejKategorii").hide().text("")
+            }
+
+            //окошко
+            $("#kategoriaOperacji").on("change", function () {
+                let wybranaKategoria = $(this).val()
+
+                if (wybranaKategoria === "__nowa_kategoria__") {
+                    let aktualnyTyp = $("#typOperacji").val()
+                    $("#nowyTypKategorii").val(aktualnyTyp)
+                    $("#nowaNazwaKategorii").val("")
+                    $("#bladNowejKategorii").hide().text("")
+                    $("#panelNowejKategorii").slideDown(200)
+                    $("#nowaNazwaKategorii").focus()
+                    return
+                }
+
+                zamknijPanelNowejKategorii()
+            })
+
+
+            // обновлкние списка
+            $("#typOperacji").on("change", function () {
+                zamknijPanelNowejKategorii()
+                wypelnijListeKategorii("")
+            })
+
+            // кнопка отменя создалния
+            $("#btnAnulujNowaKategorie").on("click", function () {
+                zamknijPanelNowejKategorii()
+                wypelnijListeKategorii("")
+            })
+            // сохр кат в зав от типа
+            $("#btnZapiszNowaKategorie").on("click", function () {
+                let nazwa = $("#nowaNazwaKategorii").val().trim()
+                let typNowej = $("#nowyTypKategorii").val()
+                let kolorHex = $("#nowyKolorKategorii").val()
+
+                if (nazwa === "") {
+                    $("#bladNowejKategorii").text("Wpisz nazwę nowej kategorii.").show()
+                    return
+                }
+
+                if (nazwa === "-- Wybierz kategorię --") {
+                    $("#bladNowejKategorii").text("Niepoprawna nazwa kategorii.").show()
+                    return
+                }
+
+                if (nazwa === "+ Dodaj kategorię") {
+                    $("#bladNowejKategorii").text("Niepoprawna nazwa kategorii.").show()
+                    return
+                }
+
+                if (czyNazwaKategoriiIstniejeWTypie(nazwa, typNowej)) {
+                    $("#bladNowejKategorii").text("Taka kategoria już istnieje dla tego typu operacji.").show()
+                    return
+                }
+
+                let nowyObiekt = {
+                    nazwa: nazwa,
+                    kolor: kolorHex
+                }
+
+                if (typNowej === "przychod") {
+                    wlasneKategorie.przychod.push(nowyObiekt)
+                } else {
+                    wlasneKategorie.wydatek.push(nowyObiekt)
+                }
+
+                zapiszWlasneKategorieWStorage()
+                odswiezFiltrKategorii()
+
+                $("#typOperacji").val(typNowej)
+                wypelnijListeKategorii(nazwa)
+                zamknijPanelNowejKategorii()
+                $("#opisOperacji").focus()
+            })
+
+            wypelnijListeKategorii("")
+            odswiezFiltrKategorii()
 
             // логика подсумования
             function odswiezPodsumowanie() {
@@ -408,6 +703,8 @@
                 if (szerokoscPaska < 0) {
                     szerokoscPaska = 0
                 }
+                let kolorPaska = znajdzKolorKategorii(nazwa)
+
 
                 let klasaMarginesu = "mb-3"
                 if (czyOstatni) {
@@ -430,9 +727,10 @@
                     .css("height", "10px")
 
                 let $pasekWypelnienie = $("<div>")
-                    .addClass("progress-bar ")
+                    .addClass("progress-bar")
                     .attr("role", "progressbar")
                     .css("width", szerokoscPaska.toFixed(1) + "%")
+                    .css("background-color", kolorPaska)
 
                 $pasekTlo.append($pasekWypelnienie)
                 $wiersz.append($naglowek, $pasekTlo)
@@ -605,9 +903,12 @@
                         let $selectKat = $("<select>", {
                             class: "form-select form-select-sm edycja-kategoria"
                         })
-                        let kategorie = ["Jedzenie", "Transport", "Rozrywka", "Rachunki", "Wynagrodzenie"]
+                        let kategorie = pobierzObiektyKategoriiDlaTypu(op.typ)
+                        if (czyNazwaKategoriiIstniejeWTypie(op.kategoria, op.typ) === false) {
+                            kategorie.push({nazwa: op.kategoria})
+                        }
                         for (let k = 0; k < kategorie.length; k++) {
-                            let kat = kategorie[k]
+                            let kat = kategorie[k].nazwa
                             let $opt = $("<option>", {value: kat, text: kat})
                             if (kat === op.kategoria) {
                                 $opt.prop("selected", true)
@@ -779,7 +1080,7 @@
                     if ($sekcja.is(":visible")) {
                         $btn.text("Zwiń")
                     } else {
-                        $btn.text("Sprawdź")
+                        $btn.text("Filtry")
                     }
                 })
             })
@@ -795,7 +1096,7 @@
                 odswiezTabele()
                 $("#tabelaOperacji tr[data-id='" + id + "'] .edycja-opis").focus()
             })
-
+// вроде праильно не трогать
             $("#tabelaOperacji").on("click", ".btn-potwierdz", function () {
                 let $tr = $(this).closest("tr")
                 let id = Number($tr.attr("data-id"))
@@ -887,6 +1188,11 @@
                     return;
                 }
 
+                if (kategoria === "" || kategoria === "__nowa_kategoria__") {
+                    $("#bladFormularza").text("Wybierz kategorię.").show()
+                    return
+                }
+
                 let kwota = parseFloat(kwotaTekst);
 
                 $("#bladFormularza").hide().text("");
@@ -898,11 +1204,12 @@
                     kategoria: kategoria,
                     kwota: kwota
                 });
-
+                ////
                 zapiszOperacjeWStorage();
                 odswiezTabele();
 
                 $("#formularzOperacji")[0].reset();
+                wypelnijListeKategorii("");
                 $("#opisOperacji").focus();
             });
 
@@ -920,6 +1227,35 @@
                 })
             })
 
+
+            $("#przelacznikWidokow .nav-link").on("click", function () {
+                let $clickedTab = $(this);
+                let targetSelector = $clickedTab.attr("data-bs-target");
+
+
+                $("#przelacznikWidokow .nav-link").removeClass("active");
+                $("#przelacznikWidokow .nav-link").attr("aria-selected", "false");
+
+
+                $clickedTab.addClass("active");
+                $clickedTab.attr("aria-selected", "true");
+
+
+                $("#zawartoscWidokow .tab-pane").removeClass("show active");
+                $("#zawartoscWidokow .tab-pane").hide();
+
+                let $targetPane = $(targetSelector);
+                $targetPane.addClass("show active");
+                $targetPane.show();
+
+                if (targetSelector === "#panelKategorieProcenty") {
+                    odswiezKategorie();
+                } else {
+                    odswiezTabele();
+                }
+            });
+// номальный блок кода не трогать!
+
             odswiezTabele();
             odswiezPodsumowanie();
         });
@@ -927,17 +1263,3 @@
 </body>
 
 </html>
-
-
-
-<!-- perekluczlka  -->
-<ul class="nav nav-tabs" id="myTab" role="tablist">
-  <li class="nav-item" role="presentation">
-    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Home</button>
-  </li>
-  <li class="nav-item" role="presentation">
-    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Profile</button>
-  </li>
-  </ul>
-
- 

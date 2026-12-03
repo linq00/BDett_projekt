@@ -2,4 +2,9 @@ Aspekty dodatkowe
 
 -- Dodanie aktualnej daty i paska z biezacym okresem bazujacym sie na aktulnej dacie
 
---Modna stylizacja karty podsumowania i logiczna obsluga
+--Modna stylizacja tła, karty podsumowania i jej logiczna obsluga
+
+--Dodanie przełącznika między blokami
+
+--Opcja stworzenia własnej kategorii 
+
